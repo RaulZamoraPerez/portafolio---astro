@@ -26,6 +26,62 @@ const { title = "Raul Zamora · Full Stack Developer", description = "Portafolio
   </head>
   <body>
     <slot />
+
+    <script>
+      // 1. Scroll Reveal Logic (Intersection Observer)
+      const elementsToReveal = [
+        { selector: '.section-title', delay: 0 },
+        { selector: '.section-subtitle', delay: 100 },
+        { selector: '.skill-card', stagger: 100 },
+        { selector: '.project-card', stagger: 100 },
+        { selector: '.cert-card', stagger: 100 },
+        { selector: '.premium-cert-card', stagger: 100 },
+        { selector: '.honor-card', stagger: 100 },
+        { selector: '.contact-container', delay: 0 },
+        { selector: '.sobre-mi-card', delay: 0 }
+      ];
+
+      elementsToReveal.forEach(({ selector, delay, stagger }) => {
+        const items = document.querySelectorAll(selector);
+        items.forEach((item, index) => {
+          const htmlItem = item as HTMLElement;
+          htmlItem.classList.add('scroll-reveal');
+          if (stagger) {
+            htmlItem.style.transitionDelay = `${index * stagger}ms`;
+          } else if (delay) {
+            htmlItem.style.transitionDelay = `${delay}ms`;
+          }
+        });
+      });
+
+      const revealElements = document.querySelectorAll('.scroll-reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.05,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 3. Parallax on Glowing Orbs
+      const orbs = document.querySelectorAll('.orb');
+      if (orbs.length > 0) {
+        window.addEventListener('scroll', () => {
+          const scrollY = window.scrollY;
+          orbs.forEach((orb, index) => {
+            const speed = (index + 1) * 0.15;
+            const htmlOrb = orb as HTMLElement;
+            htmlOrb.style.transform = `translateY(${scrollY * speed}px)`;
+          });
+        });
+      }
+    </script>
   </body>
 </html>
 
@@ -102,5 +158,18 @@ const { title = "Raul Zamora · Full Stack Developer", description = "Portafolio
     max-width: 100%;
     height: auto;
     display: block;
+  }
+
+  /* Scroll Reveal Base Styles */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .scroll-reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 </style>

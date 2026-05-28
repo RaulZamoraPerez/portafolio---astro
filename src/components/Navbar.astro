@@ -2,7 +2,7 @@
 ---
 <header id="navbar">
   <nav class="nav-container">
-    <a href="#hero" class="nav-logo">
+    <a href="/" class="nav-logo">
       <span class="logo-bracket">&lt;</span>Dev<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
     </a>
 
@@ -96,11 +96,13 @@
     transition: width 0.3s ease;
   }
 
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-link.active {
     color: var(--text-primary);
   }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link.active::after {
     width: 60%;
   }
 
@@ -186,9 +188,36 @@
   const navbar = document.getElementById('navbar')!;
   const hamburger = document.getElementById('hamburger-btn')!;
   const navLinks = document.getElementById('nav-links')!;
+  const navItems = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section, header');
 
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+    // Track active section on scroll
+    let current = '';
+    const scrollPosition = window.scrollY + 160; // Offset for navbar height
+
+    sections.forEach((section) => {
+      const sectionTop = (section as HTMLElement).offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        current = section.getAttribute('id') || '';
+      }
+    });
+
+    // Fallback: If we are at the very top, make hero or first section active
+    if (window.scrollY < 100) {
+      current = 'hero';
+    }
+
+    navItems.forEach((item) => {
+      item.classList.remove('active');
+      const href = item.getAttribute('href');
+      if (href === `#${current}`) {
+        item.classList.add('active');
+      }
+    });
   });
 
   hamburger.addEventListener('click', () => {

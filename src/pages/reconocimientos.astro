@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import csharpWhite from '../assets/csharp-white.svg';
 
 const awards = [
   {
@@ -38,23 +39,80 @@ const awards = [
   }
 ];
 
-const certificates = [
+const bigTechCertificates = [
+  {
+    title: "Meta Front-End Developer",
+    org: "Meta Professional Certificate",
+    date: "2025",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Meta Front-End Developer.pdf",
+    icon: `<svg viewBox="0 0 24 24" fill="#044AF0" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M16.037 6c-1.38 0-2.673.714-3.522 1.897-.107.151-.211.311-.311.478l-.204.353-.204-.353c-.1-.167-.204-.327-.311-.478C10.635 6.714 9.342 6 7.963 6 4.966 6 2.5 8.423 2.5 11.4c0 2.859 2.213 5.215 5.068 5.391a5.617 5.617 0 0 0 3.923-1.894l.509-.597.509.597a5.617 5.617 0 0 0 3.923 1.894c2.855-.176 5.068-2.532 5.068-5.391 0-2.977-2.466-5.4-5.463-5.4zm-8.074 9.176c-2.029-.12-3.606-1.785-3.606-3.776 0-2.083 1.724-3.776 3.822-3.776.993 0 1.93.393 2.585 1.082a5.454 5.454 0 0 1 .715 1.055c.162.336.162.748 0 1.084a5.454 5.454 0 0 1-.715 1.055c-.655.689-1.592 1.082-2.585 1.082-.073 0-.147-.007-.216-.026zm8.288-.026c-.069.019-.143.026-.216.026-.993 0-1.93-.393-2.585-1.082a5.454 5.454 0 0 1-.715-1.055c-.162-.336-.162-.748 0-1.084.148-.308.388-.667.715-1.055.655-.689 1.592-1.082 2.585-1.082 2.098 0 3.822 1.693 3.822 3.776 0 1.991-1.577 3.656-3.606 3.776z"/></svg>`,
+    color: "#044AF0"
+  },
+  {
+    title: "Google AI Professional",
+    org: "Google Career Certificates",
+    date: "2025",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Google AI.pdf",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
+    color: "#4285F4"
+  },
+  {
+    title: "Generative AI Leader",
+    org: "Google Cloud",
+    date: "2025",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Líder de IA generativa google.pdf",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
+    color: "#34A853"
+  },
+  {
+    title: "Google Prompting Essentials",
+    org: "Google",
+    date: "2025",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Google Prompting.pdf",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
+    color: "#EA4335"
+  },
+  {
+    title: "Microsoft SQL Server Professional",
+    org: "Microsoft Career Certificates",
+    date: "2025",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Microsoft SQL Serve.pdf",
+    icon: `<svg viewBox="0 0 23 23" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="10.5" height="10.5" fill="#F25022"/><rect x="11.5" y="0" width="10.5" height="10.5" fill="#7FBA00"/><rect x="0" y="11.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="11.5" y="11.5" width="10.5" height="10.5" fill="#FFB900"/></svg>`,
+    color: "#F25022"
+  }
+];
+
+const specializedCertificates = [
+  {
+    title: "Full-Stack JS Real-Time Chat App",
+    org: "JetBrains Academy",
+    date: "2024",
+    file: "/reconocimientos/certifcados/javascript certifcado.pdf",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="jb-g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#087CFA"/><stop offset="30%" stop-color="#FE2857"/><stop offset="70%" stop-color="#33B562"/><stop offset="100%" stop-color="#FDB60D"/></linearGradient></defs><rect x="0.5" y="0.5" width="23" height="23" rx="4" fill="none" stroke="url(#jb-g)" stroke-width="1.5"/><rect x="2" y="2" width="20" height="20" rx="3" fill="#000000"/><path fill="#FFFFFF" d="M20.89 18.06c0 .54-.25.86-.71.86-.23 0-.44-.09-.59-.25-.19-.19-.24-.51-.24-.87V13.6h1.54v4.46zm-3.08.77c-.54 0-.96-.28-1.19-.74l1.24-.71c.1.25.29.39.56.39.26 0 .42-.1.42-.31 0-.2-.14-.29-.53-.39l-.49-.12c-.75-.19-1.16-.54-1.16-1.22 0-.82.64-1.37 1.62-1.37.6 0 1.03.22 1.25.64l-1.15.71c-.08-.18-.23-.28-.44-.28-.21 0-.35.1-.35.25 0 .15.11.23.47.31l.5.12c.86.21 1.24.56 1.24 1.26-.01.83-.69 1.36-1.94 1.36zM11.66 9.68h2.37v1.17h-2.37v1.17h2.37v1.17h-3.56v-4.68h3.56v1.17h-2.37zm-5.83.69h1.18v2.37c0 .44-.36.81-.81.81h-.37a.81.81 0 0 1-.81-.81v-.38h1.18v.38c0 .12.1.22.22.22h.37c.12 0 .22-.1.22-.22v-2.37H5.83v-1.17h2.37V9.6c0-.44-.36-.81-.81-.81h-.37a.81.81 0 0 0-.81.81v.08H5.03V9.6c0-1.1.9-2 2-2h.37c1.1 0 2 .9 2 2v.77H5.83z"/></svg>`,
+    color: "#FE2857"
+  },
+  {
+    title: "Cisco Packet Tracer Network Specialist",
+    org: "Cisco Networking Academy",
+    date: "2024",
+    file: "/reconocimientos/certifcados/curador bd certicado.pdf",
+    icon: `<svg viewBox="0 0 24 24" fill="#1BA0D7" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M12.012 3.65a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v10.355a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V3.65zm-2.589 1.77a.44.44 0 0 0-.44-.44H8.63a.44.44 0 0 0-.44.44v6.808a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V5.42zm5.176 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.808a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V5.42zm-7.765 1.77a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v3.268a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V7.19zm10.353 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v3.268a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V7.19zM1.659 8.96a.44.44 0 0 0-.44-.44h-.353A.44.44 0 0 0 .426 8.96v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V8.96zm20.706 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V8.96zM4.248 7.19a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v9.635c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V7.19zm15.529 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v9.635c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V7.19zm-13.8 2.658a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44v-6.095zm12.07 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44v-6.095zM.426 18.06c0-.243.197-.44.44-.44h22.28a.44.44 0 0 1 .44.44v.353a.44.44 0 0 1-.44.44H.866a.44.44 0 0 1-.44-.44v-.353z"/></svg>`,
+    color: "#1BA0D7"
+  },
   {
     title: ".NET Backend Core",
-    org: "Certificación Técnica",
+    org: "Certificaci\u00f3n T\u00e9cnica",
     date: "2024",
     file: "/reconocimientos/certifcados/.NET Backend NET Core.pdf",
-    icon: "⚙️",
-    slug: "dotnet",
+    icon: `<svg viewBox="0 0 24 24" fill="#512BD4" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M3.1 7.8L1 12l2.1 4.2h.8L2 12l1.9-4.2zm17.8 0L19 12l1.9 4.2h.8L24 12l-2.1-4.2zM8.5 8v8H7.2V10l-2 1.2V10l2.1-1.2H8.5zm3.5 0c1.8 0 2.8 1 2.8 2.4 0 1-.5 1.8-1.4 2.2L15 16h-1.5l-1.4-3.1H11V16H9.7V8zm-.5 1.2H11v2.6h.6c.9 0 1.4-.5 1.4-1.3 0-.9-.5-1.3-1.5-1.3z"/></svg>`,
     color: "#512bd4"
   },
   {
     title: "React Native Expo",
-    org: "Desarrollo Móvil",
+    org: "Desarrollo M\u00f3vil",
     date: "2024",
     file: "/reconocimientos/certifcados/React Native Expo.pdf",
-    icon: "📱",
-    slug: "react",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(120 12 12)"/></svg>`,
     color: "#61dafb"
   },
   {
@@ -62,8 +120,7 @@ const certificates = [
     org: "Capacítate para el Empleo",
     date: "2025",
     file: "/reconocimientos/certifcados/ia certificado.pdf",
-    icon: "🤖",
-    slug: "openai",
+    icon: `<svg viewBox="0 0 24 24" fill="#74aa9c" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>`,
     color: "#74aa9c"
   },
   {
@@ -71,17 +128,15 @@ const certificates = [
     org: "Backend PHP",
     date: "2023",
     file: "/reconocimientos/certifcados/laravel 9.pdf",
-    icon: "🔥",
-    slug: "laravel",
+    icon: `<svg viewBox="0 0 24 24" fill="#FF2D20" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M23.642 5.43a.364.364 0 0 1 .014.1v5.149a.366.366 0 0 1-.183.317l-4.321 2.49v4.938a.366.366 0 0 1-.183.317L9.79 23.983a.406.406 0 0 1-.062.018.348.348 0 0 1-.064.006.37.37 0 0 1-.063-.006.35.35 0 0 1-.06-.018L.677 18.807a.366.366 0 0 1-.183-.317V3.917a.364.364 0 0 1 .014-.1.37.37 0 0 1 .015-.044.322.322 0 0 1 .028-.04.366.366 0 0 1 .036-.04l.04-.025a.436.436 0 0 1 .044-.03L4.964.342a.366.366 0 0 1 .366 0L9.641 2.98h.014a.378.378 0 0 1 .044.03l.04.025a.36.36 0 0 1 .034.04.38.38 0 0 1 .029.04.37.37 0 0 1 .015.044zM9.423 3.636L5.33 1.19 1.237 3.636l4.093 2.447zm-4.459 7.71L1.055 8.9v4.89l3.909 2.233zm9.145.692l-4.093-2.447-4.459 2.656 4.093 2.447zM9.057 20.896v-4.89l-3.909-2.233v4.89zM5.696 1.19 1.237 3.636l4.093 2.447L9.423 3.636zm4.459 7.71L5.696 6.453l-4.093 2.447 4.459 2.656zm8.779-4.263-4.093-2.447L10.75 4.636l4.093 2.447zm-4.459 7.71-4.093-2.447-4.459 2.656 4.093 2.447zm4.459-7.023-4.093 2.447v4.89l4.093-2.447z"/></svg>`,
     color: "#ff2d20"
   },
   {
     title: "Curador de Datos",
-    org: "Gestión de Información",
+    org: "Gesti\u00f3n de Informaci\u00f3n",
     date: "2023",
     file: "/reconocimientos/certifcados/curador bd certicado.pdf",
-    icon: "📊",
-    slug: "postgresql",
+    icon: `<svg viewBox="0 0 24 24" fill="#4169E1" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-2 17H8V7h2v10zm6 0h-2V7h2v10z"/></svg>`,
     color: "#3b82f6"
   },
   {
@@ -89,8 +144,7 @@ const certificates = [
     org: "Frontend Core",
     date: "2023",
     file: "/reconocimientos/certifcados/javascript certifcado.pdf",
-    icon: "🟨",
-    slug: "javascript",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="#F7DF1E"/><path fill="#000" d="M6.26 17.63c.41.7.96 1.2 1.93 1.2.81 0 1.33-.41 1.33-1.07 0-.74-.53-1.01-1.44-1.44l-.49-.21c-1.43-.61-2.38-1.38-2.38-2.99 0-1.49 1.14-2.63 2.91-2.63 1.26 0 2.17.44 2.82 1.59l-1.54.99c-.34-.61-.71-.85-1.28-.85-.58 0-.95.37-.95.85 0 .59.37.83 1.22 1.2l.49.21c1.69.72 2.64 1.47 2.64 3.13 0 1.79-1.41 2.76-3.3 2.76-1.85 0-3.04-.88-3.62-2.03zm6.72.2c.49.86 1.14 1.35 2.18 1.35 1 0 1.53-.5 1.53-1.19 0-1.88-3.94-1.69-3.94-5.04 0-1.67 1.26-2.94 3.17-2.94 1.2 0 2.01.41 2.61 1.39l-1.48 1.01c-.3-.53-.65-.79-1.2-.79-.59 0-.96.36-.96.87 0 1.78 3.94 1.61 3.94 5 0 1.79-1.22 2.97-3.31 2.97-1.75 0-2.98-.88-3.56-2.08z"/></svg>`,
     color: "#f7df1e"
   },
   {
@@ -98,8 +152,7 @@ const certificates = [
     org: "AI Engineering",
     date: "2024",
     file: "/reconocimientos/certifcados/claude code in action.pdf",
-    icon: "🤖",
-    slug: "anthropic",
+    icon: `<svg viewBox="0 0 24 24" fill="#D97757" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M16.48 20.124h-3.468l-.895-2.82H7.986l-.895 2.82H3.633L9.08.376h3.844l5.445 19.748h-.02a1.86 1.86 0 0 1-1.89-1.89zm-5.066-5.836l-1.365-4.305-1.365 4.305h2.73z"/></svg>`,
     color: "#D97757"
   },
   {
@@ -107,8 +160,7 @@ const certificates = [
     org: "Frontend Development",
     date: "2024",
     file: "/reconocimientos/certifcados/react y ts certidcado.pdf",
-    icon: "🔷",
-    slug: "typescript",
+    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(120 12 12)"/></svg>`,
     color: "#3178c6"
   },
   {
@@ -116,17 +168,15 @@ const certificates = [
     org: "Backend Specialist",
     date: "2023",
     file: "/reconocimientos/certifcados/java certificado.pdf",
-    icon: "☕",
-    slug: "java",
+    icon: `<svg viewBox="0 0 24 24" fill="#007396" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149zm-.427-1.962s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218zm4.84-4.95c1.157 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0 .001-8.216 2.051-4.292 6.573zm7.557 10.022s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.528-.124.828-.101.828-.101-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.812zM9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.476 3.618-.476s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.893 3.776-.893zm7.824 4.384c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118zm-7.6-13.566c-.16-.107-1.429-.101-3.064 2.174-1.457 2.096-2.07 4.714-.455 6.546 0 0-1.244-1.318-.827-3.437.486-2.481 3.617-5.007 4.346-5.283z"/></svg>`,
     color: "#007396"
   },
   {
     title: "Emprendimiento Juvenil",
-    org: "Promotora Social México",
+    org: "Promotora Social M\u00e9xico",
     date: "2025",
     file: "/reconocimientos/certifcados/emprendimiento juvenil.pdf",
-    icon: "🤝",
-    slug: "", // Custom logo recommended
+    icon: `<svg viewBox="0 0 24 24" fill="#ef4444" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3l1.5 4.5H18l-3.75 2.75L15.75 17 12 14.25 8.25 17l1.5-4.75L6 9.5h4.5z"/></svg>`,
     color: "#ef4444"
   }
 ];
@@ -234,31 +284,56 @@ const slugs = [
       </div>
 
 
-      <!-- Certificados Section -->
+      <!-- Certificados Profesionales Section -->
       <section class="honors-section">
         <div class="section-label">
-          <span class="dot" style="background: #00D4FF"></span>
-          <h2>Especializaciones & Certificaciones</h2>
+          <span class="dot" style="background: #FFD700"></span>
+          <h2>Certificados Profesionales — Grandes Empresas Tecnológicas</h2>
         </div>
         <div class="honors-grid certs">
-          {certificates.map((item) => (
+          {bigTechCertificates.map((item) => (
             <div class="premium-cert-card" style={`--accent: ${item.color}`}>
               <div class="card-glow-bg"></div>
               <div class="card-border-glow"></div>
               
               <div class="cert-header">
-                <div class="tech-badge">
-                  {item.slug ? (
-                    <img 
-                      src={`https://cdn.simpleicons.org/${item.slug}/${item.color.replace('#', '')}`} 
-                      alt={item.title}
-                      width="48" 
-                      height="48"
-                    />
-                  ) : (
-                    <span class="custom-icon">{item.icon}</span>
-                  )}
+                <div class="tech-badge" set:html={item.icon} />
+                <div class="cert-meta">
+                  <span class="cert-year">{item.date}</span>
+                  <span class="cert-status">Verified</span>
                 </div>
+              </div>
+              
+              <div class="cert-body">
+                <h3 class="cert-title">{item.title}</h3>
+                <p class="cert-subtitle">{item.org}</p>
+              </div>
+
+              <div class="cert-footer">
+                <a href={item.file} target="_blank" class="premium-btn">
+                  <span>Validar Credencial</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Certificaciones Técnicas Section -->
+      <section class="honors-section">
+        <div class="section-label">
+          <span class="dot" style="background: #00D4FF"></span>
+          <h2>Certificaciones Técnicas Especializadas</h2>
+        </div>
+        <div class="honors-grid certs">
+          {specializedCertificates.map((item) => (
+            <div class="premium-cert-card" style={`--accent: ${item.color}`}>
+              <div class="card-glow-bg"></div>
+              <div class="card-border-glow"></div>
+              
+              <div class="cert-header">
+                <div class="tech-badge" set:html={item.icon} />
                 <div class="cert-meta">
                   <span class="cert-year">{item.date}</span>
                   <span class="cert-status">Verified</span>
@@ -295,7 +370,7 @@ const slugs = [
             {[...slugs, ...slugs].map((slug) => (
               <div class="tech-card-mini">
                 <img 
-                  src={`https://cdn.simpleicons.org/${slug}/white`} 
+                  src={slug === 'csharp' ? csharpWhite.src : `https://cdn.simpleicons.org/${slug}/white`} 
                   alt={slug}
                   loading="lazy"
                 />
@@ -668,12 +743,11 @@ const slugs = [
     align-items: center;
     justify-content: center;
     color: var(--accent);
-    filter: drop-shadow(0 0 10px var(--accent));
     transition: transform 0.4s ease;
   }
 
   .premium-cert-card:hover .tech-badge {
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.05);
   }
 
   .tech-badge img {
@@ -682,15 +756,7 @@ const slugs = [
     object-fit: contain;
   }
 
-  /* Cool AI Pulse Effect */
-  .premium-cert-card[style*="#74aa9c"] .tech-badge img {
-    animation: ai-pulse 3s infinite ease-in-out;
-  }
 
-  @keyframes ai-pulse {
-    0%, 100% { filter: drop-shadow(0 0 5px #74aa9c) brightness(1); }
-    50% { filter: drop-shadow(0 0 20px #74aa9c) brightness(1.3); }
-  }
 
   .cert-meta {
     display: flex;

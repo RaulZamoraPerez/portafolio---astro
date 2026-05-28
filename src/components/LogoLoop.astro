@@ -1,8 +1,11 @@
 ---
+import csharpWhite from '../assets/csharp-white.svg';
+import csharpColor from '../assets/csharp-color.svg';
+
 // LogoLoop.astro — infinite scrolling tech logos optimized with SimpleIcons
 const logos = [
   { name: ".NET 8", slug: "dotnet", color: "#512bd4" },
-  { name: "C#", slug: "csharp", color: "#239120" },
+  { name: "C#", slug: "csharp", color: "#239120", customWhiteSrc: csharpWhite.src, customColorSrc: csharpColor.src },
   { name: "Angular 19", slug: "angular", color: "#dd0031" },
   { name: "React Native", slug: "react", color: "#61dafb" },
   { name: "Vue.js", slug: "vuedotjs", color: "#4fc08d" },
@@ -29,13 +32,13 @@ const logos = [
       <div class="logo-item" style={`--brand-color: ${logo.color}`}>
         <div class="icon-box">
           <img 
-            src={`https://cdn.simpleicons.org/${logo.slug}/white`} 
+            src={logo.customWhiteSrc || `https://cdn.simpleicons.org/${logo.slug}/white`} 
             alt={logo.name} 
             class="base-logo"
             loading="lazy"
           />
           <img 
-            src={`https://cdn.simpleicons.org/${logo.slug}`} 
+            src={logo.customColorSrc || `https://cdn.simpleicons.org/${logo.slug}`} 
             alt={logo.name} 
             class="color-logo"
             loading="lazy"

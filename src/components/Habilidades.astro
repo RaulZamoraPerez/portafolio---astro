@@ -1,6 +1,7 @@
 ---
 import OrbitingCircles from './OrbitingCircles.astro';
 import LogoLoop from './LogoLoop.astro';
+import csharpWhite from '../assets/csharp-white.svg';
 
 const skills = [
   {
@@ -21,7 +22,7 @@ const skills = [
     description: "Desarrollo de servicios escalables con .NET 8, NestJS y PHP/Laravel bajo Clean Architecture.",
     tags: [
       { name: ".NET 8", slug: "dotnet" },
-      { name: "C#", slug: "csharp" },
+      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
       { name: "NestJS", slug: "nestjs" },
       { name: "Laravel", slug: "laravel" },
       { name: "PHP", slug: "php" }
@@ -110,7 +111,7 @@ const skills = [
             <div class="skill-tags">
               {group.tags.map(tag => (
                 <span class="tech-tag">
-                  <img src={`https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
                   {tag.name}
                 </span>
               ))}
@@ -139,7 +140,7 @@ const skills = [
             <div class="skill-tags">
               {group.tags.map(tag => (
                 <span class="tech-tag">
-                  <img src={`https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
                   {tag.name}
                 </span>
               ))}

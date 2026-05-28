@@ -1,6 +1,7 @@
 ---
 import LottiePlayer from './LottiePlayer.jsx';
 import dashboardAnimation from '../assets/animacion/Dashboard -Zippeo.json';
+import csharpWhite from '../assets/csharp-white.svg';
 
 const projects = [
   {
@@ -29,9 +30,10 @@ const projects = [
       { name: "VS Code API", slug: "visualstudiocode" },
       { name: "Node.js", slug: "nodedotjs" }
     ],
-    badge: "Próximamente en VS Code Producción",
-    badgeColor: "#a78bfa",
+    badge: "VS Code Marketplace",
+    badgeColor: "#00e676",
     github: "https://github.com/RaulZamoraPerez/mail-cat-vs-code",
+    marketplace: "https://marketplace.visualstudio.com/items?itemName=raulzamoradev.mailcat-smtp",
     featured: true,
     gradient: "rgba(139,92,246,0.15)",
     floatingIcon: "/recursos/logoextension.png"
@@ -104,7 +106,7 @@ const projects = [
     title: "Galaxy Invaders — Space Shooter",
     description: "Videojuego de disparos arcade desarrollado en Unity. Implementé patrones de diseño como Object Pooling para optimización de memoria y un sistema de oleadas controlado por IA.",
     tags: [
-      { name: "C#", slug: "csharp" },
+      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
       { name: "Unity", slug: "unity" },
       { name: "Game Design", slug: "unity" }
     ],
@@ -213,7 +215,7 @@ const projects = [
     description: "Backend empresarial para ventas masivas. Implementa patrones de diseño, Entity Framework Core y arquitectura distribuida en .NET 8.",
     tags: [
       { name: ".NET 8", slug: "dotnet" },
-      { name: "C#", slug: "csharp" },
+      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
       { name: "EF Core", slug: "dotnet" },
       { name: "SQL Server", slug: "microsoftsqlserver" }
     ],
@@ -283,15 +285,7 @@ const projects = [
       />
     </div>
 
-    <!-- Filter tabs -->
-    <div class="filter-tabs" role="tablist" aria-label="Filtrar proyectos">
-      <button class="filter-tab active" id="filter-all" data-filter="all" role="tab" aria-selected="true">Todos</button>
-      <button class="filter-tab" id="filter-fullstack" data-filter="Full Stack" role="tab" aria-selected="false">Full Stack</button>
-      <button class="filter-tab" id="filter-backend" data-filter="Backend" role="tab" aria-selected="false">Backend</button>
-      <button class="filter-tab" id="filter-mobile" data-filter="Mobile" role="tab" aria-selected="false">Mobile</button>
-      <button class="filter-tab" id="filter-ia" data-filter="IA" role="tab" aria-selected="false">IA</button>
-      <button class="filter-tab" id="filter-tools" data-filter="Herramienta" role="tab" aria-selected="false">Herramientas</button>
-    </div>
+
 
     <!-- Projects grid -->
     <div class="projects-grid" id="projects-grid">
@@ -324,14 +318,20 @@ const projects = [
             <div class="tech-stack">
               {project.tags.map(tag => (
                 <div class="tech-item" title={tag.name}>
-                  <img src={`https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
                   <span>{tag.name}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div class="card-footer">
+          <div class="card-footer" style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+            {project.marketplace && (
+              <a href={project.marketplace} class="project-link" target="_blank" style="color: #00e676;">
+                <span>Instalar Extensión</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            )}
             <a href={project.github} class="project-link" target="_blank">
               <span>{project.id === 'proj-digyto' ? 'Ver Reconocimiento' : 'Explorar Código'}</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
@@ -340,11 +340,15 @@ const projects = [
         </article>
       ))}
     </div>
-    <div class="view-more-container">
+    <div class="view-more-container" style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
       <button id="load-more-projects" class="view-more-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M12 5v14m-7-7h14"/></svg>
-        <span>Ver todos los proyectos</span>
+        <span>Ver más en portafolio</span>
       </button>
+      <a href="https://github.com/RaulZamoraPerez?tab=repositories" target="_blank" class="view-more-btn github-more-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>+40 Proyectos en GitHub</span>
+      </a>
     </div>
   </div>
 </section>
@@ -423,33 +427,7 @@ const projects = [
     width: 40px;
   }
 
-  .filter-tabs {
-    display: flex;
-    gap: 0.8rem;
-    justify-content: center;
-    margin-bottom: 4rem;
-    flex-wrap: wrap;
-  }
 
-  .filter-tab {
-    padding: 0.6rem 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 100px;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .filter-tab:hover,
-  .filter-tab.active {
-    background: rgba(0, 212, 255, 0.1);
-    border-color: var(--cyan);
-    color: #fff;
-    transform: translateY(-2px);
-  }
 
   .projects-grid {
     display: grid;
@@ -706,6 +684,17 @@ const projects = [
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 212, 255, 0.2);
   }
 
+  .github-more-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .github-more-btn:hover {
+    background: rgba(0, 212, 255, 0.1) !important;
+    color: #fff !important;
+    border-color: var(--cyan) !important;
+  }
+
   @media (max-width: 1000px) {
     .projects-grid { 
       grid-template-columns: repeat(2, 1fr); 
@@ -744,37 +733,6 @@ const projects = [
 </style>
 
 <script>
-  const tabs = document.querySelectorAll('.filter-tab');
-  const cards = document.querySelectorAll('.project-card') as NodeListOf<HTMLElement>;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      const filter = (tab as HTMLElement).dataset.filter!;
-
-      cards.forEach(card => {
-        const badge = card.dataset.badge!;
-        const featured = card.dataset.featured === 'true';
-
-        const show =
-          filter === 'all' ||
-          (filter === 'featured' && featured) ||
-          badge === filter;
-
-        card.classList.toggle('hidden', !show);
-        // If we filter, we don't want the "extra" logic to interfere
-        if (filter !== 'all') card.classList.remove('is-extra');
-      });
-      
-      // Hide load more button if filtering
-      const loadMoreBtn = document.getElementById('load-more-projects');
-      if (loadMoreBtn) loadMoreBtn.style.display = filter === 'all' ? 'flex' : 'none';
-    });
-  });
-
   // Load more functionality
   const loadMoreBtn = document.getElementById('load-more-projects');
   loadMoreBtn?.addEventListener('click', () => {
