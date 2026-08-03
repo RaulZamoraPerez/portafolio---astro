@@ -5,6 +5,26 @@ import csharpWhite from '../assets/csharp-white.svg';
 
 const projects = [
   {
+    id: "proj-satcatch",
+    title: "SatCatch — .NET SAT Descarga Masiva",
+    description: "Librería .NET para el Servicio de Descarga Masiva del SAT México. Desarrollada con 0 dependencias externas, compatibilidad nativa con .NET 8.0/9.0, caché automático de tokens (ISatTokenCache), orquestador asíncrono resiliente a fallos y extracción flexible de XMLs en memoria o disco.",
+    tags: [
+      { name: ".NET 8 / 9", slug: "dotnet" },
+      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
+      { name: "NuGet", slug: "nuget" },
+      { name: "SAT API", slug: "microsoftsqlserver" }
+    ],
+    badge: "NuGet Package",
+    badgeColor: "#00d4ff",
+    stats: "350+ Descargas",
+    rating: "31/día avg",
+    github: "https://github.com/RaulZamoraPerez/sat-descarga-masiva",
+    nuget: "https://www.nuget.org/packages/SatCatch",
+    featured: true,
+    gradient: "rgba(0, 212, 255, 0.2)",
+    floatingIcon: "/recursos/satcatch-logo.png"
+  },
+  {
     id: "proj-digyto",
     title: "SaaS Contabilidad Fiscal — Digyto",
     description: "Lideré la arquitectura completa de una plataforma SaaS multi-tenant a gran escala. Implementé lógica distribuida con .NET 8 (Clean Architecture), automatización de procesos SAT, procesamiento en segundo plano con Hangfire e integración avanzada de AWS S3.",
@@ -23,8 +43,8 @@ const projects = [
   },
   {
     id: "proj-mailcat",
-    title: "MailCat — Email Linter",
-    description: "Herramienta profesional para desarrolladores. Permite previsualizar y depurar correos electrónicos en tiempo real directamente desde el editor.",
+    title: "MailCat — Email Linter & Previewer",
+    description: "Herramienta profesional para desarrolladores en VS Code. Previsualiza y depura correos electrónicos en tiempo real directamente desde el editor. ¡Con +90 descargas y calificación perfecta de 5 estrellas en VS Code Marketplace!",
     tags: [
       { name: "TypeScript", slug: "typescript" },
       { name: "VS Code API", slug: "visualstudiocode" },
@@ -32,6 +52,8 @@ const projects = [
     ],
     badge: "VS Code Marketplace",
     badgeColor: "#00e676",
+    stats: "90+ Descargas",
+    rating: "5.0 ★★★★★",
     github: "https://github.com/RaulZamoraPerez/mail-cat-vs-code",
     marketplace: "https://marketplace.visualstudio.com/items?itemName=raulzamoradev.mailcat-smtp",
     featured: true,
@@ -315,6 +337,27 @@ const projects = [
           <div class="card-body">
             <p class="project-desc">{project.description}</p>
             
+            {(project.stats || project.rating) && (
+              <div class="project-metrics-row">
+                {project.stats && (
+                  <div class="metric-badge downloads-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>{project.stats}</span>
+                  </div>
+                )}
+                {project.rating && (
+                  <div class="metric-badge rating-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span>{project.rating}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div class="tech-stack">
               {project.tags.map(tag => (
                 <div class="tech-item" title={tag.name}>
@@ -326,8 +369,14 @@ const projects = [
           </div>
 
           <div class="card-footer" style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+            {project.nuget && (
+              <a href={project.nuget} class="project-link nuget-link" target="_blank" style="color: #00d4ff;">
+                <span>Ver en NuGet</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            )}
             {project.marketplace && (
-              <a href={project.marketplace} class="project-link" target="_blank" style="color: #00e676;">
+              <a href={project.marketplace} class="project-link marketplace-link" target="_blank" style="color: #00e676;">
                 <span>Instalar Extensión</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
               </a>
@@ -516,6 +565,66 @@ const projects = [
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1.2rem;
+  }
+
+  .project-metrics-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.8rem 0 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .metric-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+  }
+
+  .downloads-badge {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  .downloads-badge:hover {
+    background: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .rating-badge {
+    background: rgba(255, 215, 0, 0.1);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .rating-badge:hover {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .nuget-link {
+    transition: all 0.3s ease;
+  }
+  .nuget-link:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 10px rgba(0, 212, 255, 0.5));
+  }
+
+  .marketplace-link {
+    transition: all 0.3s ease;
+  }
+  .marketplace-link:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 10px rgba(0, 230, 118, 0.5));
   }
 
   .badge {

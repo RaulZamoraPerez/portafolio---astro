@@ -209,12 +209,12 @@
       { type: 'output',  text: '➜ Local: http://localhost:5173', delay: 200, color: 'blue' },
       { type: 'output',  text: 'Build exitoso ✓',              delay: 800,  color: 'success' },
     ],
-    // Scenario 2: Backend .NET
+    // Scenario 2: Backend .NET & NuGet SatCatch
     [
-      { type: 'command', text: 'dotnet run',                 delay: 600,  typeSpeed: 80 },
-      { type: 'output',  text: 'Building project...',         delay: 400,  color: 'yellow' },
-      { type: 'output',  text: 'Listening on: https://localhost:5001', delay: 300, color: 'green' },
-      { type: 'output',  text: 'DB Connected ✓',              delay: 500,  color: 'success' },
+      { type: 'command', text: 'dotnet add package SatCatch', delay: 600,  typeSpeed: 80 },
+      { type: 'output',  text: 'Fetching package info from nuget.org...', delay: 300, color: 'yellow' },
+      { type: 'output',  text: 'Installed SatCatch v1.0.4 (350+ downloads)', delay: 400, color: 'cyan' },
+      { type: 'output',  text: 'SAT Descarga Masiva Client Ready ✓', delay: 500, color: 'success' },
     ],
     // Scenario 3: AI / LLM
     [
