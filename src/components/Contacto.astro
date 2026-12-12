@@ -1,6 +1,5 @@
 ---
-import LottiePlayer from './LottiePlayer.jsx';
-import codeAnimation from '../assets/animacion/code-animation.json';
+import LottieAnimation from './LottieAnimation.astro';
 ---
 <section id="contacto">
   <div class="section-container">
@@ -64,12 +63,7 @@ import codeAnimation from '../assets/animacion/code-animation.json';
     </div>
 
     <div class="closing-animation">
-      <LottiePlayer 
-        client:load 
-        animationData={codeAnimation} 
-        width="180px" 
-        height="180px" 
-      />
+      <LottieAnimation src="/animacion/code animation.json" width="180px" height="180px" />
     </div>
   </div>
 </section>

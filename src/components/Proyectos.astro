@@ -1,6 +1,5 @@
 ---
-import LottiePlayer from './LottiePlayer.jsx';
-import dashboardAnimation from '../assets/animacion/Dashboard -Zippeo.json';
+import LottieAnimation from './LottieAnimation.astro';
 import { getBrandSvg } from '../utils/brandIcons';
 
 const projects = [
@@ -428,12 +427,7 @@ const projects = [
 
     <!-- Dashboard Featured Animation -->
     <div class="projects-featured-animation">
-      <LottiePlayer 
-        client:load 
-        animationData={dashboardAnimation} 
-        width="100%" 
-        height="100%" 
-      />
+      <LottieAnimation src="/animacion/Dashboard -Zippeo.json" width="100%" height="100%" />
     </div>
 
     <!-- Category Filter Tabs -->
