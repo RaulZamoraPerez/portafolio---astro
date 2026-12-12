@@ -1,27 +1,31 @@
 ---
-import csharpWhite from '../assets/csharp-white.svg';
-import csharpColor from '../assets/csharp-color.svg';
+import { getBrandSvg } from '../utils/brandIcons';
 
-// LogoLoop.astro — infinite scrolling tech logos optimized with SimpleIcons
+// LogoLoop.astro — infinite scrolling tech logos with full-color official brand icons
 const logos = [
-  { name: ".NET 8", slug: "dotnet", color: "#512bd4" },
-  { name: "C#", slug: "csharp", color: "#239120", customWhiteSrc: csharpWhite.src, customColorSrc: csharpColor.src },
-  { name: "Angular 19", slug: "angular", color: "#dd0031" },
-  { name: "React Native", slug: "react", color: "#61dafb" },
-  { name: "Vue.js", slug: "vuedotjs", color: "#4fc08d" },
-  { name: "Next.js 15", slug: "nextdotjs", color: "#ffffff" },
+  { name: ".NET 8/9", svg: getBrandSvg('dotnet'), color: "#512bd4" },
+  { name: "C#", svg: getBrandSvg('csharp'), color: "#9B4F96" },
+  { name: "SQL Server", svg: getBrandSvg('sqlserver'), color: "#cc2927" },
+  { name: "Microsoft Azure", svg: getBrandSvg('azure'), color: "#0078D4" },
+  { name: "AWS", svg: getBrandSvg('aws'), color: "#ff9900" },
+  { name: "Google Cloud", svg: getBrandSvg('googlecloud'), color: "#4285F4" },
+  { name: "Gemini AI", svg: getBrandSvg('gemini'), color: "#9B72CB" },
+  { name: "Angular 18+", svg: getBrandSvg('angular'), color: "#dd0031" },
+  { name: "React / Expo", slug: "react", color: "#61dafb" },
+  { name: "Next.js 15", svg: getBrandSvg('nextjs'), color: "#ffffff" },
   { name: "TypeScript", slug: "typescript", color: "#3178c6" },
   { name: "Node.js", slug: "nodedotjs", color: "#339933" },
   { name: "NestJS", slug: "nestjs", color: "#e0234e" },
   { name: "Laravel", slug: "laravel", color: "#ff2d20" },
-  { name: "Sass", slug: "sass", color: "#cc6699" },
+  { name: "TailwindCSS", slug: "tailwindcss", color: "#06b6d4" },
   { name: "PostgreSQL", slug: "postgresql", color: "#4169e1" },
   { name: "MongoDB", slug: "mongodb", color: "#47a248" },
   { name: "MySQL", slug: "mysql", color: "#4479a1" },
-  { name: "Prisma", slug: "prisma", color: "#2d3748" },
+  { name: "Prisma", svg: getBrandSvg('prisma'), color: "#5A67D8" },
   { name: "Docker", slug: "docker", color: "#2496ed" },
-  { name: "AWS S3", slug: "amazonaws", color: "#ff9900" },
-  { name: "Figma", slug: "figma", color: "#f24e1e" },
+  { name: "Azure DevOps", svg: getBrandSvg('azuredevops'), color: "#0078d7" },
+  { name: "GitHub Copilot", svg: getBrandSvg('copilot'), color: "#38BDF8" },
+  { name: "Cisco", svg: getBrandSvg('cisco'), color: "#1ba0d7" },
   { name: "Git", slug: "git", color: "#f05032" }
 ];
 ---
@@ -31,18 +35,16 @@ const logos = [
     {[...logos, ...logos].map((logo) => (
       <div class="logo-item" style={`--brand-color: ${logo.color}`}>
         <div class="icon-box">
-          <img 
-            src={logo.customWhiteSrc || `https://cdn.simpleicons.org/${logo.slug}/white`} 
-            alt={logo.name} 
-            class="base-logo"
-            loading="lazy"
-          />
-          <img 
-            src={logo.customColorSrc || `https://cdn.simpleicons.org/${logo.slug}`} 
-            alt={logo.name} 
-            class="color-logo"
-            loading="lazy"
-          />
+          {logo.svg ? (
+            <div class="svg-brand-wrap" set:html={logo.svg} />
+          ) : (
+            <img 
+              src={`https://cdn.simpleicons.org/${logo.slug}`} 
+              alt={logo.name} 
+              class="color-logo-always"
+              loading="lazy"
+            />
+          )}
         </div>
         <span class="logo-label">{logo.name}</span>
       </div>
@@ -63,7 +65,7 @@ const logos = [
     display: flex;
     gap: 3.5rem;
     width: max-content;
-    animation: marquee-scroll 45s linear infinite;
+    animation: marquee-scroll 50s linear infinite;
   }
 
   @keyframes marquee-scroll {
@@ -88,45 +90,47 @@ const logos = [
     width: 68px;
     height: 68px;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     transition: all 0.4s ease;
-    padding: 16px;
+    padding: 15px;
+  }
+
+  .icon-box img,
+  .svg-brand-wrap {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+
+  .svg-brand-wrap :global(svg) {
+    width: 36px;
+    height: 36px;
+    display: block;
   }
 
   .icon-box img {
-    width: 36px;
-    height: 36px;
     object-fit: contain;
-    position: absolute;
-    transition: all 0.4s ease;
-  }
-
-  .color-logo {
-    opacity: 0;
-    transform: scale(0.8);
-    filter: drop-shadow(0 0 10px var(--brand-color));
   }
 
   .logo-item:hover .icon-box {
     background: rgba(255, 255, 255, 0.08);
     border-color: var(--brand-color);
     transform: translateY(-8px) scale(1.1);
-    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5), 0 0 20px -5px var(--brand-color);
+    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5), 0 0 22px -5px var(--brand-color);
   }
 
-  .logo-item:hover .base-logo {
-    opacity: 0;
-    transform: scale(1.2);
-  }
-
-  .logo-item:hover .color-logo {
-    opacity: 1;
-    transform: scale(1);
+  .logo-item:hover .icon-box img,
+  .logo-item:hover .svg-brand-wrap {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 10px var(--brand-color));
   }
 
   .logo-label {
@@ -135,7 +139,7 @@ const logos = [
     color: var(--text-secondary);
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    opacity: 0.5;
+    opacity: 0.75;
     transition: all 0.3s ease;
   }
 

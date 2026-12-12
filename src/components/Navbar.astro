@@ -13,12 +13,13 @@
     </button>
 
     <ul class="nav-links" id="nav-links">
-      <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
-      <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
-      <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li><a href="/#sobre-mi" class="nav-link">Sobre mí</a></li>
+      <li><a href="/#habilidades" class="nav-link">Habilidades</a></li>
+      <li><a href="/#certificaciones" class="nav-link">Certificados</a></li>
+      <li><a href="/#proyectos" class="nav-link">Proyectos</a></li>
+      <li><a href="/#contacto" class="nav-link">Contacto</a></li>
       <li>
-        <a href="#contacto" class="nav-cta" id="nav-hire-btn">Contrátame</a>
+        <a href="/#contacto" class="nav-cta" id="nav-hire-btn">Contrátame</a>
       </li>
     </ul>
   </nav>
@@ -214,7 +215,7 @@
     navItems.forEach((item) => {
       item.classList.remove('active');
       const href = item.getAttribute('href');
-      if (href === `#${current}`) {
+      if (current && href?.endsWith(`#${current}`)) {
         item.classList.add('active');
       }
     });

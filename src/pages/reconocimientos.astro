@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import csharpWhite from '../assets/csharp-white.svg';
+import { getBrandSvg } from '../utils/brandIcons';
 
 const awards = [
   {
@@ -41,22 +41,49 @@ const awards = [
 
 const bigTechCertificates = [
   {
-    title: "Administración Azure",
-    org: "Microsoft Azure DevOps",
-    date: "Ago 2026",
-    credentialId: "B119ECDD09E3D7AA",
-    file: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/credentials/B119ECDD09E3D7AA",
-    icon: `<svg viewBox="0 0 24 24" fill="#0078D4" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M13.04 1.83a1.44 1.44 0 0 0-1.08.38L2.34 11.23a1.44 1.44 0 0 0 .97 2.47h6.63l-2.06 8.47a1.44 1.44 0 0 0 2.49 1.13l9.62-9.02a1.44 1.44 0 0 0-.97-2.47h-6.63l2.06-8.47a1.44 1.44 0 0 0-.41-1.51z"/></svg>`,
-    color: "#0078D4"
+    title: "AWS Serverless Demonstrated Credential",
+    org: "Amazon Web Services (AWS)",
+    date: "2026",
+    credentialId: "AWS-SERVERLESS",
+    file: null,
+    icon: getBrandSvg('aws'),
+    color: "#FF9900"
   },
   {
-    title: "AI Skills Fest 2026",
-    org: "Microsoft",
-    date: "Jun 2026",
-    credentialId: "MS-AI-SKILLS-2026",
-    file: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/",
-    icon: `<svg viewBox="0 0 23 23" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="10.5" height="10.5" fill="#F25022"/><rect x="11.5" y="0" width="10.5" height="10.5" fill="#7FBA00"/><rect x="0" y="11.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="11.5" y="11.5" width="10.5" height="10.5" fill="#FFB900"/></svg>`,
-    color: "#7FBA00"
+    title: "Generative AI Leader",
+    org: "Google Cloud",
+    date: "2026",
+    credentialId: "GCP-GENAI-LEADER",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Líder de IA generativa google.pdf",
+    icon: getBrandSvg('googlecloud'),
+    color: "#34A853"
+  },
+  {
+    title: "Use APIs to Work with Cloud Storage",
+    org: "Google Cloud",
+    date: "2026",
+    credentialId: "GCP-CLOUD-STORAGE",
+    file: null,
+    icon: getBrandSvg('googlecloud'),
+    color: "#4285F4"
+  },
+  {
+    title: "Building with the Claude API & Claude 101",
+    org: "Anthropic",
+    date: "2026",
+    credentialId: "ANTHROPIC-CLAUDE-API",
+    file: null,
+    icon: getBrandSvg('claude'),
+    color: "#D97757"
+  },
+  {
+    title: "Google AI Professional Certificate",
+    org: "Google Career Certificates · Gemini",
+    date: "2025",
+    credentialId: "0WGJFXYH3Y13",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Google AI.pdf",
+    icon: getBrandSvg('gemini'),
+    color: "#9B72CB"
   },
   {
     title: "Meta Front-End Developer",
@@ -64,17 +91,35 @@ const bigTechCertificates = [
     date: "2025",
     credentialId: "08DNPNX0KNSX",
     file: "/reconocimientos/certifcados/CERTIFCACIONES/Meta Front-End Developer.pdf",
-    icon: `<svg viewBox="0 0 24 24" fill="#044AF0" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M16.037 6c-1.38 0-2.673.714-3.522 1.897-.107.151-.211.311-.311.478l-.204.353-.204-.353c-.1-.167-.204-.327-.311-.478C10.635 6.714 9.342 6 7.963 6 4.966 6 2.5 8.423 2.5 11.4c0 2.859 2.213 5.215 5.068 5.391a5.617 5.617 0 0 0 3.923-1.894l.509-.597.509.597a5.617 5.617 0 0 0 3.923 1.894c2.855-.176 5.068-2.532 5.068-5.391 0-2.977-2.466-5.4-5.463-5.4zm-8.074 9.176c-2.029-.12-3.606-1.785-3.606-3.776 0-2.083 1.724-3.776 3.822-3.776.993 0 1.93.393 2.585 1.082a5.454 5.454 0 0 1 .715 1.055c.162.336.162.748 0 1.084a5.454 5.454 0 0 1-.715 1.055c-.655.689-1.592 1.082-2.585 1.082-.073 0-.147-.007-.216-.026zm8.288-.026c-.069.019-.143.026-.216.026-.993 0-1.93-.393-2.585-1.082a5.454 5.454 0 0 1-.715-1.055c-.162-.336-.162-.748 0-1.084.148-.308.388-.667.715-1.055.655-.689 1.592-1.082 2.585-1.082 2.098 0 3.822 1.693 3.822 3.776 0 1.991-1.577 3.656-3.606 3.776z"/></svg>`,
-    color: "#044AF0"
+    icon: getBrandSvg('meta'),
+    color: "#0081FB"
   },
   {
-    title: "Google AI",
-    org: "Google Career Certificates",
+    title: "Microsoft SQL Server Professional",
+    org: "Microsoft Career Certificates",
     date: "2025",
-    credentialId: "0WGJFXYH3Y13",
-    file: "/reconocimientos/certifcados/CERTIFCACIONES/Google AI.pdf",
-    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
-    color: "#4285F4"
+    credentialId: "ANZVQS9IKUWT",
+    file: "/reconocimientos/certifcados/CERTIFCACIONES/Microsoft SQL Serve.pdf",
+    icon: getBrandSvg('sqlserver'),
+    color: "#E53935"
+  },
+  {
+    title: "Administración Azure (Applied Skills)",
+    org: "Microsoft Azure",
+    date: "Ago 2026",
+    credentialId: "B119ECDD09E3D7AA",
+    file: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/credentials/B119ECDD09E3D7AA",
+    icon: getBrandSvg('azure'),
+    color: "#0078D4"
+  },
+  {
+    title: "GitHub Copilot AI Development",
+    org: "Microsoft Applied Skills",
+    date: "2026",
+    credentialId: "MS-COPILOT-AI",
+    file: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/",
+    icon: getBrandSvg('copilot'),
+    color: "#38BDF8"
   },
   {
     title: "Google Prompting Essentials",
@@ -82,17 +127,17 @@ const bigTechCertificates = [
     date: "2025",
     credentialId: "0JYW5KHJFCVD",
     file: "/reconocimientos/certifcados/CERTIFCACIONES/Google Prompting.pdf",
-    icon: `<svg viewBox="0 0 24 24" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
-    color: "#EA4335"
+    icon: getBrandSvg('google'),
+    color: "#4285F4"
   },
   {
-    title: "Microsoft SQL Server",
-    org: "Microsoft Career Certificates",
-    date: "2025",
-    credentialId: "ANZVQS9IKUWT",
-    file: "/reconocimientos/certifcados/CERTIFCACIONES/Microsoft SQL Serve.pdf",
-    icon: `<svg viewBox="0 0 23 23" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="10.5" height="10.5" fill="#F25022"/><rect x="11.5" y="0" width="10.5" height="10.5" fill="#7FBA00"/><rect x="0" y="11.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="11.5" y="11.5" width="10.5" height="10.5" fill="#FFB900"/></svg>`,
-    color: "#F25022"
+    title: "AI Skills Fest 2026",
+    org: "Microsoft",
+    date: "Jun 2026",
+    credentialId: "MS-AI-SKILLS-2026",
+    file: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/",
+    icon: getBrandSvg('microsoft'),
+    color: "#00A4EF"
   },
   {
     title: "Road to Web3 - Cohort 2",
@@ -107,7 +152,15 @@ const bigTechCertificates = [
 
 const specializedCertificates = [
   {
-    title: "Full-Stack JS Real-Time Chat App",
+    title: "Angular +18 Specialist",
+    org: "DevTalles",
+    date: "2026",
+    file: null,
+    icon: getBrandSvg('angular'),
+    color: "#F00772"
+  },
+  {
+    title: "Full-JavaScript",
     org: "JetBrains Academy",
     date: "2024",
     file: "/reconocimientos/certifcados/javascript certifcado.pdf",
@@ -118,16 +171,16 @@ const specializedCertificates = [
     title: "Cisco Packet Tracer Network Specialist",
     org: "Cisco Networking Academy",
     date: "2024",
-    file: "/reconocimientos/certifcados/curador bd certicado.pdf",
-    icon: `<svg viewBox="0 0 24 24" fill="#1BA0D7" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M12.012 3.65a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v10.355a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V3.65zm-2.589 1.77a.44.44 0 0 0-.44-.44H8.63a.44.44 0 0 0-.44.44v6.808a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V5.42zm5.176 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.808a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V5.42zm-7.765 1.77a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v3.268a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V7.19zm10.353 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v3.268a.44.44 0 0 0 .44.44h.353a.44.44 0 0 0 .44-.44V7.19zM1.659 8.96a.44.44 0 0 0-.44-.44h-.353A.44.44 0 0 0 .426 8.96v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V8.96zm20.706 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V8.96zM4.248 7.19a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v9.635c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V7.19zm15.529 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v9.635c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44V7.19zm-13.8 2.658a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44v-6.095zm12.07 0a.44.44 0 0 0-.44-.44h-.353a.44.44 0 0 0-.44.44v6.095c0 .243.197.44.44.44h.353a.44.44 0 0 0 .44-.44v-6.095zM.426 18.06c0-.243.197-.44.44-.44h22.28a.44.44 0 0 1 .44.44v.353a.44.44 0 0 1-.44.44H.866a.44.44 0 0 1-.44-.44v-.353z"/></svg>`,
-    color: "#1BA0D7"
+    file: "/reconocimientos/certifcados/cisco.pdf",
+    icon: getBrandSvg('cisco'),
+    color: "#00BCEB"
   },
   {
     title: ".NET Backend Core",
-    org: "Certificaci\u00f3n T\u00e9cnica",
+    org: "Certificación Técnica",
     date: "2024",
     file: "/reconocimientos/certifcados/.NET Backend NET Core.pdf",
-    icon: `<svg viewBox="0 0 24 24" fill="#512BD4" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M3.1 7.8L1 12l2.1 4.2h.8L2 12l1.9-4.2zm17.8 0L19 12l1.9 4.2h.8L24 12l-2.1-4.2zM8.5 8v8H7.2V10l-2 1.2V10l2.1-1.2H8.5zm3.5 0c1.8 0 2.8 1 2.8 2.4 0 1-.5 1.8-1.4 2.2L15 16h-1.5l-1.4-3.1H11V16H9.7V8zm-.5 1.2H11v2.6h.6c.9 0 1.4-.5 1.4-1.3 0-.9-.5-1.3-1.5-1.3z"/></svg>`,
+    icon: getBrandSvg('dotnet'),
     color: "#512bd4"
   },
   {
@@ -172,14 +225,14 @@ const specializedCertificates = [
   },
   {
     title: "Claude Code in Action",
-    org: "AI Engineering",
-    date: "2024",
+    org: "Anthropic · AI Engineering",
+    date: "2025",
     file: "/reconocimientos/certifcados/claude code in action.pdf",
-    icon: `<svg viewBox="0 0 24 24" fill="#D97757" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M16.48 20.124h-3.468l-.895-2.82H7.986l-.895 2.82H3.633L9.08.376h3.844l5.445 19.748h-.02a1.86 1.86 0 0 1-1.89-1.89zm-5.066-5.836l-1.365-4.305-1.365 4.305h2.73z"/></svg>`,
+    icon: getBrandSvg('claude'),
     color: "#D97757"
   },
   {
-    title: "React & TypeScript",
+    title: "React & TypeScript Frontend Development",
     org: "Frontend Development",
     date: "2024",
     file: "/reconocimientos/certifcados/react y ts certidcado.pdf",
@@ -196,7 +249,7 @@ const specializedCertificates = [
   },
   {
     title: "Emprendimiento Juvenil",
-    org: "Promotora Social M\u00e9xico",
+    org: "Fundación Nemi A.C. / Promotora Social México",
     date: "2025",
     file: "/reconocimientos/certifcados/emprendimiento juvenil.pdf",
     icon: `<svg viewBox="0 0 24 24" fill="#ef4444" width="56" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3l1.5 4.5H18l-3.75 2.75L15.75 17 12 14.25 8.25 17l1.5-4.75L6 9.5h4.5z"/></svg>`,
@@ -206,17 +259,24 @@ const specializedCertificates = [
 
 const msLearn = [
   {
-    title: "Administración de Azure (Applied Skills)",
+    title: "Get started with Azure management tasks",
     id: "B119ECDD09E3D7AA",
-    date: "2 ago 2026",
-    desc: "Aptitudes Aplicadas: Tareas de administración básica de máquinas virtuales, redes virtuales y almacenamiento en Azure.",
+    date: "Ago 2026",
+    desc: "Microsoft Applied Skills: Tareas de administración básica de máquinas virtuales, redes virtuales y almacenamiento en Azure.",
     url: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/credentials/B119ECDD09E3D7AA"
   },
   {
-    title: "Tareas de Administración de Microsoft Azure",
-    id: "AZURE-ADMIN-PATH",
-    date: "23 jul 2026",
-    desc: "Ruta completa sobre administración de máquinas virtuales, redes virtuales y almacenamiento con proyecto guiado.",
+    title: "Accelerate AI-assisted development by using GitHub Copilot",
+    id: "MS-COPILOT-SKILL",
+    date: "2026",
+    desc: "Microsoft Applied Skills: Desarrollo acelerado asistido por inteligencia artificial y flujos avanzados con GitHub Copilot.",
+    url: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/"
+  },
+  {
+    title: "Get started with classes, properties, and methods in C#",
+    id: "MS-CSHARP-SKILL",
+    date: "2026",
+    desc: "Microsoft Applied Skills: Programación orientada a objetos con clases, propiedades y métodos en C# y .NET.",
     url: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/"
   },
   {
@@ -225,21 +285,33 @@ const msLearn = [
     date: "17 dic 2025",
     desc: "Descripción de conceptos fundamentales de nube, arquitectura física y gestión empresarial en Azure.",
     url: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/achievements/CY72YDN9"
-  },
-  {
-    title: "Aplicaciones de Consola C# en VS Code",
-    id: "C-SHARP-PATH",
-    date: "10 dic 2025",
-    desc: "Desarrollo de aplicaciones C# implementando arreglos, bucles foreach y lógica condicional.",
-    url: "https://learn.microsoft.com/es-mx/users/ZAMORAPEREZRAULEMMANUEL-8395/"
   }
 ];
 
-const slugs = [
-  "typescript", "javascript", "dotnet", "csharp", "react", "laravel", 
-  "nodedotjs", "express", "nextdotjs", "postgresql", "firebase", 
-  "docker", "git", "github", "visualstudiocode", "figma", "android",
-  "html5", "css3", "amazons3", "nginx", "vercel", "prisma"
+const marqueeItems = [
+  { name: "TypeScript", slug: "typescript" },
+  { name: "JavaScript", slug: "javascript" },
+  { name: ".NET 8/9", svg: getBrandSvg('dotnet') },
+  { name: "C#", svg: getBrandSvg('csharp') },
+  { name: "SQL Server", svg: getBrandSvg('sqlserver') },
+  { name: "Azure", svg: getBrandSvg('azure') },
+  { name: "AWS", svg: getBrandSvg('aws') },
+  { name: "Google Cloud", svg: getBrandSvg('googlecloud') },
+  { name: "Gemini AI", svg: getBrandSvg('gemini') },
+  { name: "Claude / Anthropic", svg: getBrandSvg('claude') },
+  { name: "Angular 18+", svg: getBrandSvg('angular') },
+  { name: "React", slug: "react" },
+  { name: "Next.js 15", svg: getBrandSvg('nextjs') },
+  { name: "NestJS", slug: "nestjs" },
+  { name: "Laravel", slug: "laravel" },
+  { name: "Node.js", slug: "nodedotjs" },
+  { name: "PostgreSQL", slug: "postgresql" },
+  { name: "Docker", slug: "docker" },
+  { name: "GitHub Copilot", svg: getBrandSvg('copilot') },
+  { name: "Cisco", svg: getBrandSvg('cisco') },
+  { name: "Prisma", svg: getBrandSvg('prisma') },
+  { name: "TailwindCSS", slug: "tailwindcss" },
+  { name: "Git", slug: "git" }
 ];
 ---
 
@@ -340,10 +412,16 @@ const slugs = [
               </div>
 
               <div class="cert-footer">
-                <a href={item.file} target="_blank" class="premium-btn">
-                  <span>Validar Credencial</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-                </a>
+                {item.file ? (
+                  <a href={item.file} target="_blank" class="premium-btn">
+                    <span>Validar Credencial</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                ) : (
+                  <span class="premium-btn" style="opacity: 0.75; cursor: default;">
+                    <span>Credencial Acreditada ✓</span>
+                  </span>
+                )}
               </div>
             </div>
           ))}
@@ -380,8 +458,8 @@ const slugs = [
 
           <div class="ms-metrics-row">
             <div class="ms-metric-box">
-              <span class="ms-metric-num">1</span>
-              <span class="ms-metric-title">Applied Skills Credential</span>
+              <span class="ms-metric-num">3</span>
+              <span class="ms-metric-title">Applied Skills Credentials</span>
             </div>
             <div class="ms-metric-box">
               <span class="ms-metric-num">44</span>
@@ -444,10 +522,16 @@ const slugs = [
               </div>
 
               <div class="cert-footer">
-                <a href={item.file} target="_blank" class="premium-btn">
-                  <span>Validar Credencial</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-                </a>
+                {item.file ? (
+                  <a href={item.file} target="_blank" class="premium-btn">
+                    <span>Validar Credencial</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                ) : (
+                  <span class="premium-btn" style="opacity: 0.75; cursor: default;">
+                    <span>Credencial Acreditada ✓</span>
+                  </span>
+                )}
               </div>
             </div>
           ))}
@@ -465,14 +549,18 @@ const slugs = [
         
         <div class="tech-marquee-container">
           <div class="marquee-track">
-            {[...slugs, ...slugs].map((slug) => (
+            {[...marqueeItems, ...marqueeItems].map((item) => (
               <div class="tech-card-mini">
-                <img 
-                  src={slug === 'csharp' ? csharpWhite.src : `https://cdn.simpleicons.org/${slug}/white`} 
-                  alt={slug}
-                  loading="lazy"
-                />
-                <span>{slug}</span>
+                {item.svg ? (
+                  <span class="marquee-svg-icon" set:html={item.svg}></span>
+                ) : (
+                  <img 
+                    src={`https://cdn.simpleicons.org/${item.slug}`} 
+                    alt={item.name}
+                    loading="lazy"
+                  />
+                )}
+                <span>{item.name}</span>
               </div>
             ))}
           </div>
@@ -848,10 +936,12 @@ const slugs = [
     transform: scale(1.05);
   }
 
-  .tech-badge img {
+  .tech-badge img,
+  .tech-badge :global(svg) {
     width: 56px;
     height: 56px;
     object-fit: contain;
+    display: block;
   }
 
 
@@ -976,15 +1066,25 @@ const slugs = [
     border-color: var(--cyan);
   }
 
-  .tech-card-mini img {
+  .tech-card-mini img,
+  .marquee-svg-icon {
     width: 24px;
     height: 24px;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
   }
 
-  .tech-card-mini:hover img {
-    opacity: 1;
+  .marquee-svg-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .tech-card-mini:hover img,
+  .tech-card-mini:hover .marquee-svg-icon {
+    transform: scale(1.1);
   }
 
   .tech-card-mini span {

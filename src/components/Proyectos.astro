@@ -1,102 +1,74 @@
 ---
 import LottiePlayer from './LottiePlayer.jsx';
 import dashboardAnimation from '../assets/animacion/Dashboard -Zippeo.json';
-import csharpWhite from '../assets/csharp-white.svg';
+import { getBrandSvg } from '../utils/brandIcons';
 
 const projects = [
   {
     id: "proj-satcatch",
     title: "SatCatch — .NET SAT Descarga Masiva",
-    description: "Librería .NET para el Servicio de Descarga Masiva del SAT México. Desarrollada con 0 dependencias externas, compatibilidad nativa con .NET 8.0/9.0, caché automático de tokens (ISatTokenCache), orquestador asíncrono resiliente a fallos y extracción flexible de XMLs en memoria o disco.",
+    description: "Librería .NET 8/9 Open Source publicada en NuGet para el Servicio de Descarga Masiva del SAT México. Desarrollada con 0 dependencias externas, caché automático de tokens (ISatTokenCache), orquestador asíncrono resiliente y extracción flexible de XMLs.",
     tags: [
-      { name: ".NET 8 / 9", slug: "dotnet" },
-      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
-      { name: "NuGet", slug: "nuget" },
-      { name: "SAT API", slug: "microsoftsqlserver" }
+      { name: ".NET 8 / 9", svg: getBrandSvg('dotnet') },
+      { name: "C#", svg: getBrandSvg('csharp') },
+      { name: "NuGet", svg: getBrandSvg('nuget') },
+      { name: "SAT API", svg: getBrandSvg('sqlserver') }
     ],
-    badge: "NuGet Package",
+    badge: "NuGet Open Source",
     badgeColor: "#00d4ff",
-    stats: "350+ Descargas",
-    rating: "31/día avg",
+    stats: "548 Descargas",
+    rating: "3/día avg · v.actual 163",
     github: "https://github.com/RaulZamoraPerez/sat-descarga-masiva",
     nuget: "https://www.nuget.org/packages/SatCatch",
     featured: true,
-    gradient: "rgba(0, 212, 255, 0.2)",
+    categories: ["featured", "fullstack"],
+    gradient: "rgba(0, 212, 255, 0.22)",
     floatingIcon: "/recursos/satcatch-logo.png"
   },
   {
-    id: "proj-digyto",
-    title: "SaaS Contabilidad Fiscal — Digyto",
-    description: "Lideré la arquitectura completa de una plataforma SaaS multi-tenant a gran escala. Implementé lógica distribuida con .NET 8 (Clean Architecture), automatización de procesos SAT, procesamiento en segundo plano con Hangfire e integración avanzada de AWS S3.",
-    tags: [
-      { name: ".NET 8", slug: "dotnet" },
-      { name: "Angular 18", slug: "angular" },
-      { name: "SAT API", slug: "postgresql" },
-      { name: "AWS S3", slug: "amazonaws" },
-      { name: "Hangfire", slug: "dotnet" }
-    ],
-    badge: "Producción",
-    badgeColor: "#00e676",
-    github: "/reconocimientos/certifcados/Raul Emmanuel Zamora Pérez-1.pdf",
-    featured: true,
-    gradient: "rgba(81,43,212,0.15)",
-  },
-  {
     id: "proj-mailcat",
-    title: "MailCat — Email Linter & Previewer",
-    description: "Herramienta profesional para desarrolladores en VS Code. Previsualiza y depura correos electrónicos en tiempo real directamente desde el editor. ¡Con +90 descargas y calificación perfecta de 5 estrellas en VS Code Marketplace!",
+    title: "MailCat SMTP — VS Code Extension",
+    description: "Extensión de servidor SMTP local y previsualizador de correos electrónicos en tiempo real directamente dentro de VS Code. Ideal para flujos de desarrollo y testing de emails, con calificación perfecta de 5 estrellas en Marketplace.",
     tags: [
       { name: "TypeScript", slug: "typescript" },
-      { name: "VS Code API", slug: "visualstudiocode" },
-      { name: "Node.js", slug: "nodedotjs" }
+      { name: "VS Code API", svg: getBrandSvg('vscode') },
+      { name: "SMTP / Node.js", slug: "nodedotjs" }
     ],
     badge: "VS Code Marketplace",
     badgeColor: "#00e676",
-    stats: "90+ Descargas",
+    stats: "268 Installs",
     rating: "5.0 ★★★★★",
     github: "https://github.com/RaulZamoraPerez/mail-cat-vs-code",
     marketplace: "https://marketplace.visualstudio.com/items?itemName=raulzamoradev.mailcat-smtp",
     featured: true,
-    gradient: "rgba(139,92,246,0.15)",
+    categories: ["featured", "fullstack"],
+    gradient: "rgba(139,92,246,0.18)",
     floatingIcon: "/recursos/logoextension.png"
   },
   {
-    id: "proj-game",
-    title: "Juego Ninja — Plataformas 2D",
-    description: "Emocionante juego de plataformas multijugador local desarrollado con Phaser 3. Controla dos ninjas con ataques épicos y mecánicas de combate fluidas.",
+    id: "proj-uttecam",
+    title: "Portal Institucional UTTECAM",
+    description: "Portal oficial y sistemas internos de la Universidad Tecnológica de Tecamachalco para miles de estudiantes y personal. Incluye avisos de admisión, reinscripción vía 'Mi Escuela', +20 módulos digitales y administración de servidores cPanel/Node.js.",
     tags: [
-      { name: "Phaser 3", slug: "javascript" },
-      { name: "Express.js", slug: "express" },
-      { name: "JavaScript ES6", slug: "javascript" }
+      { name: "React", slug: "react" },
+      { name: "Next.js 15", svg: getBrandSvg('nextjs') },
+      { name: "TypeScript", slug: "typescript" },
+      { name: "Node.js", slug: "nodedotjs" }
     ],
-    badge: "Game Dev",
-    badgeColor: "#ff9800",
-    github: "https://github.com/RaulZamoraPerez/juego-UTTECAM",
-    featured: false,
-    gradient: "rgba(255,152,0,0.1)",
-  },
-  {
-    id: "proj-kiosko",
-    title: "Quiosco App — Food Delivery",
-    description: "Sistema completo de pedidos con panel administrativo en tiempo real. Implementa Zustand para estados complejos y SWR para sincronización de datos.",
-    tags: [
-      { name: "Next.js", slug: "nextdotjs" },
-      { name: "Zustand", slug: "react" },
-      { name: "Prisma", slug: "prisma" },
-      { name: "PostgreSQL", slug: "postgresql" }
-    ],
-    badge: "Full Stack",
+    badge: "Institucional Live",
     badgeColor: "#00e676",
-    github: "https://github.com/RaulZamoraPerez/Quiosco-Comida-NEXTjs",
+    demo: "https://uttecam.edu.mx/",
+    github: "https://github.com/RaulZamoraPerez/UTTECAM",
     featured: true,
-    gradient: "rgba(0,212,255,0.1)",
+    categories: ["featured", "fullstack", "web"],
+    gradient: "rgba(0,212,255,0.14)"
   },
   {
     id: "proj-teslo",
     title: "Teslo Shop — Premium E-commerce",
-    description: "Tienda online de alto rendimiento con gestión de inventario, pasarela de pagos y panel de control para administradores.",
+    description: "Tienda online de alto rendimiento con gestión de inventario, autenticación, pasarela de pagos y panel administrativo completo dockerizado con PostgreSQL.",
     tags: [
-      { name: "Next.js", slug: "nextdotjs" },
+      { name: "Next.js", svg: getBrandSvg('nextjs') },
       { name: "TypeScript", slug: "typescript" },
       { name: "Docker", slug: "docker" },
       { name: "PostgreSQL", slug: "postgresql" }
@@ -105,46 +77,102 @@ const projects = [
     badgeColor: "#00d4ff",
     github: "https://github.com/RaulZamoraPerez/teslo-shop",
     featured: true,
-    gradient: "rgba(0,212,255,0.15)",
+    categories: ["featured", "fullstack"],
+    gradient: "rgba(0,212,255,0.15)"
   },
   {
-    id: "proj-uttecam",
-    title: "Portal Institucional UTTECAM",
-    description: "Plataforma académica centralizada para miles de usuarios. Digitalización de +20 módulos críticos con arquitectura modular y optimización SEO.",
+    id: "proj-freshcoffee",
+    title: "Fresh COFFEE — Punto de Venta (POS) & Quiosco",
+    description: "Sistema de punto de venta y administración de órdenes en tiempo real para cafetería y comida. Incluye categorías (Café, Hamburguesas, Pizzas, Donas, Pasteles), carrito dinámico de pedidos, cálculo automático y tablero de órdenes completadas.",
     tags: [
+      { name: "Next.js", svg: getBrandSvg('nextjs') },
+      { name: "Zustand", slug: "react" },
+      { name: "Prisma", svg: getBrandSvg('prisma') },
+      { name: "PostgreSQL", slug: "postgresql" }
+    ],
+    badge: "POS Full Stack",
+    badgeColor: "#00e676",
+    github: "https://github.com/RaulZamoraPerez/Quiosco-Comida-NEXTjs",
+    featured: true,
+    categories: ["featured", "fullstack", "web"],
+    gradient: "rgba(0,212,255,0.1)"
+  },
+  {
+    id: "proj-english",
+    title: "English Academy — E-learning Platform",
+    description: "Plataforma integral para el aprendizaje de inglés con pasarela de pagos Stripe, gestión dinámica de cursos y generación automática de certificados con validación QR única.",
+    tags: [
+      { name: "NestJS", slug: "nestjs" },
+      { name: "PostgreSQL", slug: "postgresql" },
       { name: "React", slug: "react" },
-      { name: "Next.js 15", slug: "nextdotjs" },
-      { name: "TypeScript", slug: "typescript" },
-      { name: "Tailwind", slug: "tailwindcss" }
+      { name: "Stripe", slug: "stripe" },
+      { name: "AWS", svg: getBrandSvg('aws') }
     ],
     badge: "Full Stack",
-    badgeColor: "#00e676",
-    github: "https://github.com/RaulZamoraPerez/UTTECAM",
+    badgeColor: "#E0234E",
+    github: "https://github.com/RaulZamoraPerez/INGLES_TCEI.git",
     featured: true,
-    gradient: "rgba(0,212,255,0.12)",
+    categories: ["featured", "fullstack"],
+    gradient: "rgba(224,35,78,0.15)"
   },
   {
-    id: "proj-game",
-    title: "Galaxy Invaders — Space Shooter",
-    description: "Videojuego de disparos arcade desarrollado en Unity. Implementé patrones de diseño como Object Pooling para optimización de memoria y un sistema de oleadas controlado por IA.",
+    id: "proj-realestate",
+    title: "Bienes Raíces (Real State) — Portal Inmobiliario",
+    description: "Plataforma de bienes raíces con listado de propiedades, propiedad destacada, testimoniales de clientes, blog y backend administrativo con geolocalización y carga de imágenes.",
     tags: [
-      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
-      { name: "Unity", slug: "unity" },
-      { name: "Game Design", slug: "unity" }
+      { name: "Node.js", slug: "nodedotjs" },
+      { name: "Express", slug: "express", white: true },
+      { name: "MySQL", slug: "mysql" },
+      { name: "Vercel", svg: getBrandSvg('vercel') }
     ],
-    badge: "Game Dev",
-    badgeColor: "#ff9800",
-    github: "https://github.com/RaulZamoraPerez",
-    featured: false,
-    gradient: "rgba(255,152,0,0.1)",
+    badge: "Full Stack Live",
+    badgeColor: "#00d4ff",
+    demo: "https://realstate-self-tau.vercel.app/",
+    github: "https://github.com/RaulZamoraPerez/bienes_raices_node_express_tailwindcss",
+    featured: true,
+    categories: ["featured", "fullstack", "web"],
+    gradient: "rgba(0,212,255,0.12)"
+  },
+  {
+    id: "proj-saas-api",
+    title: "SaaS E-commerce (API C# .NET 8)",
+    description: "Backend empresarial para ventas masivas. Implementa Clean Architecture, patrones de diseño, Entity Framework Core, SQL Server y arquitectura distribuida en .NET 8.",
+    tags: [
+      { name: ".NET 8", svg: getBrandSvg('dotnet') },
+      { name: "C#", svg: getBrandSvg('csharp') },
+      { name: "EF Core", svg: getBrandSvg('dotnet') },
+      { name: "SQL Server", svg: getBrandSvg('sqlserver') }
+    ],
+    badge: "Backend .NET",
+    badgeColor: "#00d4ff",
+    github: "https://github.com/RaulZamoraPerez/rest--ful-api-net8",
+    featured: true,
+    categories: ["featured", "fullstack"],
+    gradient: "rgba(81,43,212,0.18)"
+  },
+  {
+    id: "proj-guitarla",
+    title: "Guitar LA — Tienda & Cursos",
+    description: "E-commerce y catálogo especializado de guitarras y cursos musicales (modelos VAI, SRV, Reed, Lukather, Borland, Thompson, White) con precios dinámicos, blog y carrito de compras persistente.",
+    tags: [
+      { name: "React", slug: "react" },
+      { name: "CSS3 / UI", slug: "css" },
+      { name: "Netlify", slug: "netlify" }
+    ],
+    badge: "E-commerce Live",
+    badgeColor: "#f59e0b",
+    demo: "https://guileless-muffin-948012.netlify.app/",
+    featured: true,
+    categories: ["featured", "web"],
+    gradient: "rgba(245, 158, 11, 0.15)"
   },
   {
     id: "proj-mern",
     title: "MERN — Gestor de Proyectos",
-    description: "Administrador de tareas profesional con autenticación robusta, gestión de equipos y persistencia en MongoDB con Mongoose.",
+    description: "Administrador de tareas y proyectos profesional con autenticación robusta, gestión de equipos y persistencia en MongoDB con Mongoose.",
     tags: [
       { name: "MongoDB", slug: "mongodb" },
-      { name: "Express", slug: "express" },
+      { name: "Express", slug: "express", white: true },
       { name: "React", slug: "react" },
       { name: "Redux", slug: "redux" }
     ],
@@ -152,12 +180,13 @@ const projects = [
     badgeColor: "#00d4ff",
     github: "https://github.com/RaulZamoraPerez/Mern_Backend",
     featured: false,
-    gradient: "rgba(71,162,72,0.1)",
+    categories: ["fullstack"],
+    gradient: "rgba(71,162,72,0.12)"
   },
   {
     id: "proj-devjobs",
     title: "DevJobs — Bolsa de Empleo",
-    description: "Plataforma de reclutamiento con filtros de búsqueda, perfiles de empresa y sistema de postulaciones asíncronas.",
+    description: "Plataforma de reclutamiento tech con filtros avanzados de búsqueda, perfiles de empresa y sistema de postulaciones asíncronas en Laravel.",
     tags: [
       { name: "PHP", slug: "php" },
       { name: "Laravel", slug: "laravel" },
@@ -168,43 +197,45 @@ const projects = [
     badgeColor: "#00d4ff",
     github: "https://github.com/RaulZamoraPerez/devjobsL",
     featured: false,
-    gradient: "rgba(255,45,32,0.1)",
+    categories: ["fullstack"],
+    gradient: "rgba(255,45,32,0.12)"
   },
   {
-    id: "proj-bebidas",
-    title: "Buscador de Bebidas — API Recipes",
-    description: "Aplicación interactiva de búsqueda de recetas con filtros por categoría e ingredientes, consumiendo APIs externas de alto volumen.",
+    id: "proj-ia",
+    title: "IA — Chatbot Multi-LLM",
+    description: "Chatbot inteligente que orquesta múltiples modelos de IA como Gemini y OpenRouter. Interfaz reactiva y limpia con consumo de APIs generativas de última generación.",
     tags: [
-      { name: "React", slug: "react" },
-      { name: "Zustand", slug: "react" },
-      { name: "Tailwind", slug: "tailwindcss" }
+      { name: "JS Vanilla", slug: "javascript" },
+      { name: "Gemini AI", svg: getBrandSvg('gemini') },
+      { name: "OpenRouter", slug: "openai", white: true }
     ],
-    badge: "Frontend",
+    badge: "IA",
     badgeColor: "#f59e0b",
-    github: "https://github.com/RaulZamoraPerez/citas_React", // Using a fallback since exact link not in list or similar
+    github: "https://github.com/RaulZamoraPerez/IA-PARA-TODOS",
     featured: false,
-    gradient: "rgba(245,158,11,0.1)",
+    categories: ["fullstack"],
+    gradient: "rgba(245,158,11,0.12)"
   },
   {
-    id: "proj-realestate",
-    title: "Bienes Raíces — Admin Panel",
-    description: "Plataforma de gestión inmobiliaria con geolocalización, carga de imágenes en la nube y filtros de búsqueda avanzados.",
+    id: "proj-movies",
+    title: "MoviesApp — React Native",
+    description: "Experiencia móvil fluida para cinéfilos. Integración de APIs externas, modo oscuro nativo y navegación optimizada con React Native Expo.",
     tags: [
-      { name: "Node.js", slug: "nodedotjs" },
-      { name: "Express", slug: "express" },
-      { name: "Sequelize", slug: "sequelize" },
-      { name: "MySQL", slug: "mysql" }
+      { name: "React Native", slug: "react" },
+      { name: "Expo", slug: "expo", white: true },
+      { name: "TypeScript", slug: "typescript" }
     ],
-    badge: "Backend",
-    badgeColor: "#00d4ff",
-    github: "https://github.com/RaulZamoraPerez/bienes_raices_node_express_tailwindcss",
+    badge: "Mobile",
+    badgeColor: "#61dafb",
+    github: "https://github.com/RaulZamoraPerez/MoviesApp",
     featured: false,
-    gradient: "rgba(0,212,255,0.1)",
+    categories: ["fullstack"],
+    gradient: "rgba(97,218,251,0.12)"
   },
   {
     id: "proj-laravel",
     title: "Devstagram — Social App",
-    description: "Red social completa construida con PHP/Laravel. Sistema de seguidores, likes y notificaciones asíncronas con base de datos MySQL.",
+    description: "Red social completa construida con PHP/Laravel. Sistema de seguidores, likes, publicaciones y notificaciones con base de datos MySQL.",
     tags: [
       { name: "Laravel", slug: "laravel" },
       { name: "PHP", slug: "php" },
@@ -214,71 +245,169 @@ const projects = [
     badgeColor: "#00d4ff",
     github: "https://github.com/RaulZamoraPerez/Devstagram_laravel",
     featured: false,
-    gradient: "rgba(236,72,153,0.1)",
+    categories: ["fullstack"],
+    gradient: "rgba(236,72,153,0.12)"
   },
   {
-    id: "proj-movies",
-    title: "MoviesApp — React Native",
-    description: "Experiencia móvil fluida para cinéfilos. Integración de APIs externas, modo oscuro nativo y navegación optimizada con Expo.",
+    id: "proj-comida",
+    title: "App Comida — Delivery & Restaurantes",
+    description: "Plataforma para buscar y pedir comida de restaurantes locales con flujo paso a paso, catálogo de platillos (pizza, ensalada, hamburguesa, tacos) y sección de testimoniales.",
     tags: [
-      { name: "React Native", slug: "react" },
-      { name: "Expo", slug: "expo" },
-      { name: "TypeScript", slug: "typescript" }
+      { name: "HTML5", slug: "html5" },
+      { name: "Sass", slug: "sass" },
+      { name: "Vercel", svg: getBrandSvg('vercel') }
     ],
-    badge: "Mobile",
-    badgeColor: "#61dafb",
-    github: "https://github.com/RaulZamoraPerez/MoviesApp",
-    featured: false,
-    gradient: "rgba(97,218,251,0.1)",
-  },
-  {
-    id: "proj-digyto",
-    title: "SaaS E-commerce (API C#)",
-    description: "Backend empresarial para ventas masivas. Implementa patrones de diseño, Entity Framework Core y arquitectura distribuida en .NET 8.",
-    tags: [
-      { name: ".NET 8", slug: "dotnet" },
-      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
-      { name: "EF Core", slug: "dotnet" },
-      { name: "SQL Server", slug: "microsoftsqlserver" }
-    ],
-    badge: "Backend",
-    badgeColor: "#00d4ff",
-    github: "https://github.com/RaulZamoraPerez/rest--ful-api-net8",
-    featured: false,
-    gradient: "rgba(81,43,212,0.15)",
-  },
-  {
-    id: "proj-ia",
-    title: "IA — Chatbot Multi-LLM",
-    description: "Chatbot inteligente que orquesta múltiples modelos de IA. Interfaz reactiva y limpia con consumo de APIs de última generación.",
-    tags: [
-      { name: "JS Vanilla", slug: "javascript" },
-      { name: "AI", slug: "google-gemini" },
-      { name: "OpenRouter", slug: "openai" }
-    ],
-    badge: "IA",
+    badge: "Web Demo Live",
     badgeColor: "#f59e0b",
-    github: "https://github.com/RaulZamoraPerez/IA-PARA-TODOS",
+    demo: "https://comida-app-ashen.vercel.app/",
     featured: false,
-    gradient: "rgba(245,158,11,0.1)",
+    categories: ["web"],
+    gradient: "rgba(245, 158, 11, 0.12)"
   },
   {
-    id: "proj-english",
-    title: "English Academy — E-learning Platform",
-    description: "Plataforma integral para el aprendizaje del idioma inglés. Implementé pasarela de pagos con Stripe, gestión de cursos dinámica y generación automática de certificados con validación QR única.",
+    id: "proj-podcast",
+    title: "Podcast FM — Plataforma de Distribución",
+    description: "Landing y plataforma para publicar y distribuir podcasts en Spotify, Apple Podcast, Google Podcast y YouTube, con secciones de soluciones, planes, soporte y testimoniales.",
     tags: [
-      { name: "NestJS", slug: "nestjs" },
-      { name: "PostgreSQL", slug: "postgresql" },
-      { name: "React", slug: "react" },
-      { name: "Stripe", slug: "stripe" },
-      { name: "AWS", slug: "amazonaws" }
+      { name: "HTML5", slug: "html5" },
+      { name: "Sass", slug: "sass" },
+      { name: "Vercel", svg: getBrandSvg('vercel') }
     ],
-    badge: "Full Stack",
-    badgeColor: "#E0234E",
-    github: "https://github.com/RaulZamoraPerez/INGLES_TCEI.git",
+    badge: "Web Demo Live",
+    badgeColor: "#10b981",
+    demo: "https://podcast-kappa-ten.vercel.app/",
     featured: false,
-    gradient: "rgba(224,35,78,0.15)",
+    categories: ["web"],
+    gradient: "rgba(16, 185, 129, 0.12)"
   },
+  {
+    id: "proj-arquitectura",
+    title: "ArquitecturaBosque — Estudio Residencial",
+    description: "Sitio web de arquitectura enfocado en casas en el bosque, con catálogo de modelos (Básico, Elite, Premier), sección Nosotros, galería de proyectos y módulo de contacto.",
+    tags: [
+      { name: "HTML5", slug: "html5" },
+      { name: "CSS3 Grid", slug: "css" },
+      { name: "Vercel", svg: getBrandSvg('vercel') }
+    ],
+    badge: "Web Demo Live",
+    badgeColor: "#00d4ff",
+    demo: "https://08-arquitecturafin.vercel.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(0, 212, 255, 0.1)"
+  },
+  {
+    id: "proj-muebles",
+    title: "Tienda Muebles — Catálogo & Galería",
+    description: "Tienda en línea de muebles con categorías (Oficina, Hogar, Cocina, Jardín, Cochera, Dormitorios), sección Sobre Nosotros, ficha de productos y galería interactiva.",
+    tags: [
+      { name: "HTML5", slug: "html5" },
+      { name: "CSS3", slug: "css" },
+      { name: "Netlify", slug: "netlify" }
+    ],
+    badge: "Web Demo Live",
+    badgeColor: "#3b82f6",
+    demo: "https://luxury-starlight-caeaff.netlify.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(59, 130, 246, 0.12)"
+  },
+  {
+    id: "proj-cafeteria",
+    title: "La Cafetería Pro — Menú Digital",
+    description: "Sitio web gastronómico y menú interactivo dividido en especialidades de Café (Latte, Mocha, Americano, Capuccino, Mocha Frío) y Comida (baguettes artesanales).",
+    tags: [
+      { name: "HTML5", slug: "html5" },
+      { name: "Sass", slug: "sass" },
+      { name: "Gulp", slug: "gulp" }
+    ],
+    badge: "Web Demo Live",
+    badgeColor: "#f59e0b",
+    demo: "https://cafeteria-ivory-six.vercel.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(245, 158, 11, 0.12)"
+  },
+  {
+    id: "proj-cocina",
+    title: "Escuela de Cocina — Academia Gastronómica",
+    description: "Sitio promocional para academia culinaria con 20 años de trayectoria, programas para principiantes y expertos, clases, galería de platillos y blog editorial.",
+    tags: [
+      { name: "HTML5", slug: "html5" },
+      { name: "Sass", slug: "sass" },
+      { name: "Vercel", svg: getBrandSvg('vercel') }
+    ],
+    badge: "Web Demo Live",
+    badgeColor: "#ef4444",
+    demo: "https://escuelacocina.vercel.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(239, 68, 68, 0.12)"
+  },
+  {
+    id: "proj-blogcafe",
+    title: "BlogDeCafe — Recetas & Talleres",
+    description: "Blog especializado en cultura del café con artículos de técnicas de extracción, recetas y registro a cursos y talleres gratuitos con control de cupo.",
+    tags: [
+      { name: "HTML5", slug: "html5" },
+      { name: "CSS3", slug: "css" },
+      { name: "Netlify", slug: "netlify" }
+    ],
+    badge: "Web Demo Live",
+    badgeColor: "#f59e0b",
+    demo: "https://incandescent-tarsier-16e6a1.netlify.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(245, 158, 11, 0.1)"
+  },
+  {
+    id: "proj-bebidas",
+    title: "Recetas Bar — Buscador de Cócteles API",
+    description: "Buscador interactivo de cócteles y recetas de bebidas por nombre, ingrediente o categoría, consumiendo APIs externas con detalle de preparación y gestión de favoritos.",
+    tags: [
+      { name: "React", slug: "react" },
+      { name: "Zustand", slug: "react" },
+      { name: "Tailwind", slug: "tailwindcss" }
+    ],
+    badge: "Frontend Live",
+    badgeColor: "#f59e0b",
+    demo: "https://aesthetic-dolphin-d20a83.netlify.app/",
+    featured: false,
+    categories: ["web"],
+    gradient: "rgba(245,158,11,0.1)"
+  },
+  {
+    id: "proj-ninja",
+    title: "Juego Ninja — Plataformas 2D",
+    description: "Videojuego de plataformas multijugador local desarrollado con Phaser 3 y Express.js, con ataques y mecánicas de combate fluidas.",
+    tags: [
+      { name: "Phaser 3", slug: "javascript" },
+      { name: "Express.js", slug: "express", white: true },
+      { name: "JavaScript ES6", slug: "javascript" }
+    ],
+    badge: "Game Dev",
+    badgeColor: "#ff9800",
+    github: "https://github.com/RaulZamoraPerez/juego-UTTECAM",
+    featured: false,
+    categories: ["fullstack"],
+    gradient: "rgba(255,152,0,0.1)"
+  },
+  {
+    id: "proj-galaxy",
+    title: "Galaxy Invaders — Space Shooter",
+    description: "Videojuego de disparos arcade desarrollado en Unity con C#. Implementa patrones como Object Pooling y sistema de oleadas por IA.",
+    tags: [
+      { name: "C#", svg: getBrandSvg('csharp') },
+      { name: "Unity", slug: "unity", white: true },
+      { name: "Game Design", slug: "unity", white: true }
+    ],
+    badge: "Game Dev",
+    badgeColor: "#ff9800",
+    github: "https://github.com/RaulZamoraPerez",
+    featured: false,
+    categories: ["fullstack"],
+    gradient: "rgba(255,152,0,0.1)"
+  }
 ];
 ---
 
@@ -294,7 +423,7 @@ const projects = [
       Mi <span class="highlight-text">Trabajo Real</span>
     </h2>
     <p class="section-subtitle">
-      Sistemas en producción y proyectos que demuestran mi experiencia full stack
+      Paquetes Open Source, plataformas Full Stack, sistemas en producción y demos web
     </p>
 
     <!-- Dashboard Featured Animation -->
@@ -307,16 +436,30 @@ const projects = [
       />
     </div>
 
-
+    <!-- Category Filter Tabs -->
+    <div class="project-filters" role="tablist" aria-label="Filtrar proyectos">
+      <button class="filter-tab active" data-filter="featured" role="tab" aria-selected="true">
+        Destacados
+      </button>
+      <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">
+        Full Stack, Backend &amp; Mobile
+      </button>
+      <button class="filter-tab" data-filter="web" role="tab" aria-selected="false">
+        Web &amp; Demos Live (CODE #)
+      </button>
+      <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">
+        Todos ({projects.length})
+      </button>
+    </div>
 
     <!-- Projects grid -->
     <div class="projects-grid" id="projects-grid">
       {projects.map((project) => (
         <article
-          class={`project-card ${!project.featured ? 'is-extra hidden' : ''}`}
+          class={`project-card ${!project.featured ? 'hidden' : ''}`}
           id={project.id}
           data-badge={project.badge}
-          data-featured={project.featured}
+          data-categories={project.categories.join(',')}
           style={`--card-glow: ${project.gradient};`}
         >
           <div class="card-header">
@@ -329,7 +472,11 @@ const projects = [
               <span class="badge" style={`color: ${project.badgeColor}; background: ${project.badgeColor}15; border-color: ${project.badgeColor}33`}>
                 {project.badge}
               </span>
-              {project.featured && <span class="status-dot"><span class="dot"></span> Producción</span>}
+              {(project.featured || project.demo) && (
+                <span class="status-dot">
+                  <span class="dot"></span> {project.demo ? 'Live' : 'Producción'}
+                </span>
+              )}
             </div>
             <h3 class="project-title">{project.title}</h3>
           </div>
@@ -361,7 +508,11 @@ const projects = [
             <div class="tech-stack">
               {project.tags.map(tag => (
                 <div class="tech-item" title={tag.name}>
-                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  {tag.svg ? (
+                    <span class="proj-svg-icon" set:html={tag.svg}></span>
+                  ) : (
+                    <img src={tag.white ? `https://cdn.simpleicons.org/${tag.slug}/white` : `https://cdn.simpleicons.org/${tag.slug}`} alt="" width="15" height="15" />
+                  )}
                   <span>{tag.name}</span>
                 </div>
               ))}
@@ -369,34 +520,43 @@ const projects = [
           </div>
 
           <div class="card-footer" style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+            {project.demo && (
+              <a href={project.demo} class="project-link demo-link" target="_blank" rel="noopener" style="color: #00e676;">
+                <span>Ver Demo Live</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            )}
             {project.nuget && (
-              <a href={project.nuget} class="project-link nuget-link" target="_blank" style="color: #00d4ff;">
+              <a href={project.nuget} class="project-link nuget-link" target="_blank" rel="noopener" style="color: #00d4ff;">
                 <span>Ver en NuGet</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
               </a>
             )}
             {project.marketplace && (
-              <a href={project.marketplace} class="project-link marketplace-link" target="_blank" style="color: #00e676;">
+              <a href={project.marketplace} class="project-link marketplace-link" target="_blank" rel="noopener" style="color: #00e676;">
                 <span>Instalar Extensión</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
               </a>
             )}
-            <a href={project.github} class="project-link" target="_blank">
-              <span>{project.id === 'proj-digyto' ? 'Ver Reconocimiento' : 'Explorar Código'}</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-            </a>
+            {project.github && (
+              <a href={project.github} class="project-link" target="_blank" rel="noopener">
+                <span>Explorar Código</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              </a>
+            )}
           </div>
         </article>
       ))}
     </div>
+
     <div class="view-more-container" style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
       <button id="load-more-projects" class="view-more-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M12 5v14m-7-7h14"/></svg>
-        <span>Ver más en portafolio</span>
+        <span>Ver todos los proyectos ({projects.length})</span>
       </button>
-      <a href="https://github.com/RaulZamoraPerez?tab=repositories" target="_blank" class="view-more-btn github-more-btn">
+      <a href="https://github.com/RaulZamoraPerez?tab=repositories" target="_blank" rel="noopener" class="view-more-btn github-more-btn">
         <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        <span>+40 Proyectos en GitHub</span>
+        <span>+50 Repositorios en GitHub</span>
       </a>
     </div>
   </div>
@@ -407,6 +567,11 @@ const projects = [
     padding: 8rem 2rem;
     position: relative;
     background: radial-gradient(circle at 0% 100%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  }
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
   }
 
   .section-title {
@@ -441,20 +606,11 @@ const projects = [
     width: 100%;
     max-width: 900px;
     height: 350px;
-    margin: 0 auto 4rem;
+    margin: 0 auto 3rem;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  @media (max-width: 768px) {
-    .bio-card { order: 1; padding: 2rem; text-align: center; }
-    .bio-header { flex-direction: column; align-items: center; gap: 0.5rem; }
-    .section-title { font-size: 1.8rem; }
-    .bio-animation-mini { margin: 0 auto; transform: scale(0.7); order: 2; }
-    .profile-card { padding: 1rem; order: 3; display: none; } /* Hide profile photo on very small screens to focus on info */
-    .stats-compact-row { order: 4; padding: 1.5rem 1rem; gap: 1.5rem; }
   }
 
   .section-label {
@@ -476,7 +632,41 @@ const projects = [
     width: 40px;
   }
 
+  /* Filter Tabs */
+  .project-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
+  }
 
+  .filter-tab {
+    padding: 0.65rem 1.4rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .filter-tab:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .filter-tab.active {
+    background: linear-gradient(135deg, var(--cyan) 0%, #0099ff 100%);
+    color: #020617;
+    border-color: transparent;
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+  }
 
   .projects-grid {
     display: grid;
@@ -495,7 +685,6 @@ const projects = [
     transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
     position: relative;
     will-change: transform;
-    /* overflow: hidden; REMOVED to allow pop-out */
   }
 
   .project-card.hidden {
@@ -526,7 +715,7 @@ const projects = [
 
   .floating-icon-container {
     position: absolute;
-    top: -85px; /* Popping out from the top */
+    top: -85px;
     right: -15px;
     width: 160px;
     height: 160px;
@@ -548,11 +737,6 @@ const projects = [
   @keyframes float-pop {
     0%, 100% { transform: translateY(0) scale(1); }
     50% { transform: translateY(-10px) scale(1.05); }
-  }
-
-  @keyframes float-mini {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-5px) rotate(5deg); }
   }
 
   .card-header, .card-body, .card-footer {
@@ -611,18 +795,16 @@ const projects = [
     transform: translateY(-1px);
   }
 
-  .nuget-link {
+  .nuget-link, .demo-link, .marketplace-link {
     transition: all 0.3s ease;
   }
+
   .nuget-link:hover {
     transform: translateY(-2px);
     filter: drop-shadow(0 4px 10px rgba(0, 212, 255, 0.5));
   }
 
-  .marketplace-link {
-    transition: all 0.3s ease;
-  }
-  .marketplace-link:hover {
+  .marketplace-link:hover, .demo-link:hover {
     transform: translateY(-2px);
     filter: drop-shadow(0 4px 10px rgba(0, 230, 118, 0.5));
   }
@@ -663,10 +845,10 @@ const projects = [
   }
 
   .project-title {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 800;
     color: #fff;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
 
@@ -686,13 +868,13 @@ const projects = [
   .tech-item {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     padding: 0.4rem 0.8rem;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 10px;
-    font-size: 0.7rem;
-    color: var(--text-muted);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
     transition: all 0.3s ease;
   }
 
@@ -702,8 +884,19 @@ const projects = [
     color: #fff;
   }
 
+  .proj-svg-icon,
   .tech-item img {
-    opacity: 0.8;
+    width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .proj-svg-icon :global(svg) {
+    width: 15px;
+    height: 15px;
+    display: block;
   }
 
   .card-footer {
@@ -714,8 +907,8 @@ const projects = [
   .project-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
-    font-size: 0.9rem;
+    gap: 0.6rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--cyan);
     text-decoration: none;
@@ -732,37 +925,7 @@ const projects = [
   }
 
   .project-link:hover svg {
-    transform: translateX(6px);
-  }
-
-  .view-more-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 5rem;
-  }
-
-  .view-more-btn {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.2rem 2.5rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 100px;
-    color: #fff;
-    font-weight: 800;
-    text-decoration: none;
-    transition: all 0.4s ease;
-    backdrop-filter: blur(10px);
-    font-size: 0.95rem;
-  }
-
-  .view-more-btn:hover {
-    background: var(--cyan);
-    color: #020617;
-    border-color: transparent;
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+    transform: translateX(4px);
   }
 
   .view-more-container {
@@ -780,8 +943,11 @@ const projects = [
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 100px;
     color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
   }
@@ -812,7 +978,7 @@ const projects = [
     
     .projects-featured-animation {
       height: 250px;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
   }
 
@@ -842,13 +1008,39 @@ const projects = [
 </style>
 
 <script>
-  // Load more functionality
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const projectCards = document.querySelectorAll('.project-card');
   const loadMoreBtn = document.getElementById('load-more-projects');
-  loadMoreBtn?.addEventListener('click', () => {
-    const extraCards = document.querySelectorAll('.project-card.is-extra');
-    extraCards.forEach(card => {
-      card.classList.remove('hidden', 'is-extra');
+
+  function applyFilter(filter: string) {
+    filterTabs.forEach((tab) => {
+      const isActive = tab.getAttribute('data-filter') === filter;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
     });
-    loadMoreBtn.style.display = 'none';
+
+    projectCards.forEach((card) => {
+      const cats = (card.getAttribute('data-categories') || '').split(',');
+      const show = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.classList.add('reveal-visible');
+      }
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.style.display = filter === 'all' ? 'none' : 'flex';
+    }
+  }
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter') || 'featured';
+      applyFilter(filter);
+    });
+  });
+
+  loadMoreBtn?.addEventListener('click', () => {
+    applyFilter('all');
   });
 </script>

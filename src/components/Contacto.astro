@@ -48,6 +48,21 @@ import codeAnimation from '../assets/animacion/code-animation.json';
       </a>
     </div>
 
+    <div class="contact-direct-pills">
+      <a href="tel:+522491698546" class="direct-pill">
+        <span>📞</span>
+        <span>+52 249 169 8546</span>
+      </a>
+      <a href="mailto:raulzamoraperez440@gmail.com" class="direct-pill">
+        <span>✉️</span>
+        <span>raulzamoraperez440@gmail.com</span>
+      </a>
+      <a href="/cv/CV_Raul Emmanuel Zamora Perez.pdf" download class="direct-pill cv-pill">
+        <span>📄</span>
+        <span>Descargar CV</span>
+      </a>
+    </div>
+
     <div class="closing-animation">
       <LottiePlayer 
         client:load 
@@ -55,8 +70,6 @@ import codeAnimation from '../assets/animacion/code-animation.json';
         width="180px" 
         height="180px" 
       />
-    </div>
-
     </div>
   </div>
 </section>
@@ -69,7 +82,7 @@ import codeAnimation from '../assets/animacion/code-animation.json';
     <p class="footer-text">
       Diseñado y construido con ❤️ usando <span style="color: var(--cyan)">Astro</span>
     </p>
-    <p class="footer-copy">© 2025 Raul Emmanuel Zamora Perez · Todos los derechos reservados</p>
+    <p class="footer-copy">© 2026 Raul Emmanuel Zamora Perez · Todos los derechos reservados</p>
   </div>
 </footer>
 
@@ -247,6 +260,41 @@ import codeAnimation from '../assets/animacion/code-animation.json';
     gap: 2rem;
     margin-top: 1rem;
     flex-wrap: wrap;
+  }
+
+  .contact-direct-pills {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .direct-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .direct-pill:hover {
+    border-color: var(--cyan);
+    color: #fff;
+    transform: translateY(-2px);
+    background: rgba(0, 212, 255, 0.08);
+  }
+
+  .direct-pill.cv-pill {
+    border-color: rgba(0, 212, 255, 0.35);
+    color: var(--cyan);
   }
 
   .contact-icon-btn {

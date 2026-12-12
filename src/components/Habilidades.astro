@@ -1,78 +1,81 @@
 ---
 import OrbitingCircles from './OrbitingCircles.astro';
 import LogoLoop from './LogoLoop.astro';
-import csharpWhite from '../assets/csharp-white.svg';
+import { getBrandSvg } from '../utils/brandIcons';
 
 const skills = [
   {
     category: "Frontend & Mobile",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>`,
-    description: "Creación de interfaces reactivas con Angular 19, Next.js 15 y apps móviles nativas con Expo.",
+    description: "Interfaces reactivas y multiplataforma con React, Next.js 15, Angular 18/19, React Native Expo y TailwindCSS.",
     tags: [
-      { name: "Angular 19", slug: "angular" },
-      { name: "Next.js 15", slug: "nextdotjs" },
-      { name: "React Native", slug: "react" },
-      { name: "Vue.js", slug: "vuedotjs" },
-      { name: "Expo", slug: "expo" }
+      { name: "React", slug: "react" },
+      { name: "Next.js 15", svg: getBrandSvg('nextjs') },
+      { name: "Angular 18+", svg: getBrandSvg('angular') },
+      { name: "React Native Expo", slug: "expo" },
+      { name: "TailwindCSS", slug: "tailwindcss" }
     ]
   },
   {
-    category: "Backend & Logic",
+    category: "Backend & Enterprise",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`,
-    description: "Desarrollo de servicios escalables con .NET 8, NestJS y PHP/Laravel bajo Clean Architecture.",
+    description: "APIs robustas, aplicaciones de escritorio y automatización bajo Clean Architecture con ASP.NET Core, NestJS y Laravel.",
     tags: [
-      { name: ".NET 8", slug: "dotnet" },
-      { name: "C#", slug: "csharp", customSrc: csharpWhite.src },
-      { name: "NestJS", slug: "nestjs" },
-      { name: "Laravel", slug: "laravel" },
-      { name: "PHP", slug: "php" }
+      { name: "ASP.NET Core", svg: getBrandSvg('dotnet') },
+      { name: "C# (.NET 8/9)", svg: getBrandSvg('csharp') },
+      { name: "Node.js / NestJS", slug: "nestjs" },
+      { name: "PHP / Laravel", slug: "laravel" },
+      { name: "Hangfire", svg: getBrandSvg('dotnet') }
     ]
   },
   {
-    category: "Persistence & ORMs",
+    category: "Bases de Datos & ORMs",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
-    description: "Dominio de modelado de datos con EF Core, Eloquent, Prisma y Mongoose.",
+    description: "Diseño, optimización de consultas complejas, stored procedures y modelado de datos en motores SQL y NoSQL.",
     tags: [
-      { name: "EF Core", slug: "dotnet" },
-      { name: "Eloquent", slug: "laravel" },
-      { name: "Prisma", slug: "prisma" },
-      { name: "Mongoose", slug: "mongoose" },
-      { name: "Sequelize", slug: "sequelize" }
-    ]
-  },
-  {
-    category: "Styles & Design",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
-    description: "Sistemas de diseño modernos usando Sass/SCSS, Tailwind y metodologías BEM.",
-    tags: [
-      { name: "Sass", slug: "sass" },
-      { name: "Tailwind", slug: "tailwindcss" },
-      { name: "CSS3", slug: "css3" },
-      { name: "Vanilla JS", slug: "javascript" },
-      { name: "TypeScript", slug: "typescript" }
-    ]
-  },
-  {
-    category: "Infra & Cloud",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 18h.01"/><path d="M10 18h.01"/></svg>`,
-    description: "Gestión de infraestructura en la nube, máquinas virtuales y almacenamiento en Azure y AWS.",
-    tags: [
-      { name: "Azure Admin", slug: "microsoftazure" },
-      { name: "AWS S3", slug: "amazonaws" },
-      { name: "Docker", slug: "docker" },
+      { name: "SQL Server", svg: getBrandSvg('sqlserver') },
       { name: "PostgreSQL", slug: "postgresql" },
-      { name: "Git", slug: "git" }
+      { name: "MySQL", slug: "mysql" },
+      { name: "MongoDB", slug: "mongodb" },
+      { name: "EF Core / Prisma", svg: getBrandSvg('prisma') }
     ]
   },
   {
-    category: "Strategy & Soft",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-    description: "Liderazgo de equipos técnicos bajo metodologías ágiles para entregas continuas.",
+    category: "Styles & UI Systems",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+    description: "Sistemas de diseño modernos usando Sass/SCSS, CSS3, TypeScript y metodologías escalables.",
     tags: [
-      { name: "Agile", slug: "scrumalliance" },
-      { name: "Scrum", slug: "scrumalliance" },
-      { name: "SaaS", slug: "paloaltonetworks" },
-      { name: "Producción", slug: "paloaltonetworks" }
+      { name: "TypeScript", slug: "typescript" },
+      { name: "JavaScript", slug: "javascript" },
+      { name: "Sass / SCSS", slug: "sass" },
+      { name: "CSS3", slug: "css" },
+      { name: "Figma", slug: "figma" }
+    ]
+  },
+  {
+    category: "Cloud, Infra & AI Dev",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 18h.01"/><path d="M10 18h.01"/></svg>`,
+    description: "Infraestructura cloud en AWS, Azure y Google Cloud Storage, contenedores Docker, Gemini/Claude API y GitHub Copilot.",
+    tags: [
+      { name: "AWS S3 / Serverless", svg: getBrandSvg('aws') },
+      { name: "Azure / DevOps", svg: getBrandSvg('azure') },
+      { name: "Google Cloud Storage", svg: getBrandSvg('googlecloud') },
+      { name: "Gemini AI", svg: getBrandSvg('gemini') },
+      { name: "Anthropic / Claude API", svg: getBrandSvg('claude') },
+      { name: "GitHub Copilot", svg: getBrandSvg('copilot') },
+      { name: "Docker", slug: "docker" },
+      { name: "Redes Cisco", svg: getBrandSvg('cisco') }
+    ]
+  },
+  {
+    category: "Gestión TI & Liderazgo",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    description: "Liderazgo técnico multiproyecto, metodologías ágiles (Scrum), soporte corporativo y mesas de control bancarias.",
+    tags: [
+      { name: "Scrum / Agile", svg: getBrandSvg('scrum') },
+      { name: "Líder Técnico", slug: "jira" },
+      { name: "Azure DevOps", svg: getBrandSvg('azuredevops') },
+      { name: "Sector Financiero", svg: getBrandSvg('dotnet') }
     ]
   }
 ];
@@ -111,7 +114,11 @@ const skills = [
             <div class="skill-tags">
               {group.tags.map(tag => (
                 <span class="tech-tag">
-                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  {tag.svg ? (
+                    <span class="tag-svg-icon" set:html={tag.svg}></span>
+                  ) : (
+                    <img src={tag.slug === 'expo' ? 'https://cdn.simpleicons.org/expo/white' : `https://cdn.simpleicons.org/${tag.slug}`} alt="" width="15" height="15" />
+                  )}
                   {tag.name}
                 </span>
               ))}
@@ -140,7 +147,11 @@ const skills = [
             <div class="skill-tags">
               {group.tags.map(tag => (
                 <span class="tech-tag">
-                  <img src={tag.customSrc || `https://cdn.simpleicons.org/${tag.slug}/white`} alt="" width="14" height="14" />
+                  {tag.svg ? (
+                    <span class="tag-svg-icon" set:html={tag.svg}></span>
+                  ) : (
+                    <img src={tag.slug === 'expo' ? 'https://cdn.simpleicons.org/expo/white' : `https://cdn.simpleicons.org/${tag.slug}`} alt="" width="15" height="15" />
+                  )}
                   {tag.name}
                 </span>
               ))}
@@ -300,20 +311,32 @@ const skills = [
     gap: 0.4rem;
   }
 
-  .tech-tag img {
-    opacity: 0.7;
-    transition: opacity 0.3s;
+  .tech-tag img,
+  .tag-svg-icon {
+    width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+  }
+
+  .tag-svg-icon :global(svg) {
+    width: 15px;
+    height: 15px;
+    display: block;
   }
 
   .skill-card:hover .tech-tag {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
     color: white;
     transform: translateY(-2px);
   }
 
-  .skill-card:hover .tech-tag img {
-    opacity: 1;
+  .skill-card:hover .tech-tag img,
+  .skill-card:hover .tag-svg-icon {
+    transform: scale(1.1);
   }
 
   .section-title {

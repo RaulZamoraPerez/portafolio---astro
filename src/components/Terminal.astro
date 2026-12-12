@@ -202,31 +202,31 @@
   }
 
   const scenarios: TerminalLine[][] = [
-    // Scenario 1: Web Dev
+    // Scenario 1: Banking Core .NET & SQL Server
     [
-      { type: 'command', text: 'npm run dev',                delay: 600,  typeSpeed: 80 },
-      { type: 'output',  text: 'Vite v6.0.0 ready',           delay: 300,  color: 'cyan' },
-      { type: 'output',  text: '➜ Local: http://localhost:5173', delay: 200, color: 'blue' },
-      { type: 'output',  text: 'Build exitoso ✓',              delay: 800,  color: 'success' },
+      { type: 'command', text: 'dotnet build CoreBanking.API -c Release', delay: 600, typeSpeed: 75 },
+      { type: 'output',  text: 'Validating SQL Server stored procedures...', delay: 300, color: 'cyan' },
+      { type: 'output',  text: 'HSBC / Santander Control Desk Ready', delay: 350, color: 'blue' },
+      { type: 'output',  text: 'Enterprise Pipeline OK ✓', delay: 700, color: 'success' },
     ],
     // Scenario 2: Backend .NET & NuGet SatCatch
     [
       { type: 'command', text: 'dotnet add package SatCatch', delay: 600,  typeSpeed: 80 },
       { type: 'output',  text: 'Fetching package info from nuget.org...', delay: 300, color: 'yellow' },
-      { type: 'output',  text: 'Installed SatCatch v1.0.4 (350+ downloads)', delay: 400, color: 'cyan' },
-      { type: 'output',  text: 'SAT Descarga Masiva Client Ready ✓', delay: 500, color: 'success' },
+      { type: 'output',  text: 'Installed SatCatch .NET 8/9 (548 downloads)', delay: 400, color: 'cyan' },
+      { type: 'output',  text: 'SAT Descarga Masiva · 0 Deps Ready ✓', delay: 500, color: 'success' },
     ],
-    // Scenario 3: AI / LLM
+    // Scenario 3: AI Engineering / Cloud
     [
-      { type: 'command', text: 'python ai_agent.py',         delay: 600,  typeSpeed: 80 },
-      { type: 'output',  text: 'Initializing LLM weights...', delay: 400,  color: 'purple' },
-      { type: 'output',  text: 'AI Agent Online 🤖',          delay: 500,  color: 'cyan' },
-      { type: 'output',  text: 'Optimización completa ✓',      delay: 500,  color: 'success' },
+      { type: 'command', text: 'az deployment group create --prod', delay: 600, typeSpeed: 80 },
+      { type: 'output',  text: 'Syncing AWS S3 & Azure services...', delay: 400, color: 'purple' },
+      { type: 'output',  text: 'GenAI & Copilot Workflows Active', delay: 450, color: 'cyan' },
+      { type: 'output',  text: 'Infraestructura lista ✓', delay: 500, color: 'success' },
     ],
     // Scenario 4: Git / Deploy
     [
       { type: 'command', text: 'git push production main',   delay: 600,  typeSpeed: 90 },
-      { type: 'output',  text: 'Uploading assets to AWS...',  delay: 400,  color: 'yellow' },
+      { type: 'output',  text: '+50 repositories · Clean Architecture', delay: 400, color: 'yellow' },
       { type: 'output',  text: 'Deploy exitoso en Vercel ✓',   delay: 800,  color: 'success' },
     ]
   ];
